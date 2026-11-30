@@ -1,6 +1,6 @@
 # Agent workflow
 
-Use `warehouse-cosmic-cli`. It works with the GUI closed. Run `warehouse-cosmic-cli guide` first: it prints the discovery commands for both layers below.
+Use `stockroom-cli`. It works with the GUI closed. Run `stockroom-cli guide` first: it prints the discovery commands for both layers below.
 
 To work in the open window instead, use the `ui` command group described in [GUI CLI](ui-cli.md). `ui inspect` shows the page content, the open dialog and every control a person could click, each with a label and the flags it needs, so an agent can see and do what the person sees and does. Activate controls by ID, `ui wait`, then inspect again. Capture the renderer and the widget tree for layout reports. Use an isolated test instance for preference changes and close only that instance afterward. The [project brief](project-brief.md) records the intended behavior.
 
@@ -20,7 +20,7 @@ The same rules hold in the GUI: `ui activate` opens a confirmation dialog for ev
 A read-only audit is ready in `examples/audit.json`. Run it with:
 
 ```sh
-warehouse-cosmic-cli run --script examples/audit.json
+stockroom-cli run --script examples/audit.json
 ```
 
 To back up app data, copy `examples/backup.json`, replace the example ID with an ID returned by `data.list`, and plan it. Ask the person to close the app before applying the snapshot if it is running. The CLI does not close applications for you.

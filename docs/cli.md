@@ -1,24 +1,24 @@
 # Standalone CLI
 
-`warehouse-cosmic-cli` does one invocation's work and exits. User-level operations work without the app open or a display session. Its command parser and schemas are Rust, and it calls the same backend as the graphical app.
+`stockroom-cli` does one invocation's work and exits. User-level operations work without the app open or a display session. Its command parser and schemas are Rust, and it calls the same backend as the graphical app.
 
 ## Scope
 
-The CLI manages Flatpak packages, remotes, app data folders and snapshots. That includes other apps as packages (install, update, uninstall) and their data folders (snapshot, restore, Trash), always as a dry run unless `--apply` is given. It never inspects or controls another application: no access to other apps' windows, input, processes or D-Bus services, and it runs only a fixed set of host programs (`flatpak`, `pkexec flatpak`, `gio trash`, `xdg-open`, `flatpak run`, and `update-desktop-database` / `gtk-update-icon-cache` for the user's own menu and icon caches). Launchers and icons in `~/.local/share` that override an app's own are listed with `override.list` and moved to Trash only on request; see [launcher overrides](launcher-overrides.md). `ui` commands act only on Warehouse COSMIC windows.
+The CLI manages Flatpak packages, remotes, app data folders and snapshots. That includes other apps as packages (install, update, uninstall) and their data folders (snapshot, restore, Trash), always as a dry run unless `--apply` is given. It never inspects or controls another application: no access to other apps' windows, input, processes or D-Bus services, and it runs only a fixed set of host programs (`flatpak`, `pkexec flatpak`, `gio trash`, `xdg-open`, `flatpak run`, and `update-desktop-database` / `gtk-update-icon-cache` for the user's own menu and icon caches). Launchers and icons in `~/.local/share` that override an app's own are listed with `override.list` and moved to Trash only on request; see [launcher overrides](launcher-overrides.md). `ui` commands act only on Stockroom windows.
 
 ## Discover and read
 
 ```sh
-warehouse-cosmic-cli guide
-warehouse-cosmic-cli --help
-warehouse-cosmic-cli commands --search snapshot
-warehouse-cosmic-cli commands --json
-warehouse-cosmic-cli describe package.version
-warehouse-cosmic-cli schema
-warehouse-cosmic-cli inspect
-warehouse-cosmic-cli run --cmd 'package.list={"kind":"runtimes","installation":"user"}'
-warehouse-cosmic-cli run --cmd 'data.list={"state":"leftover"}'
-warehouse-cosmic-cli run --cmd 'override.list={"state":"broken"}'
+stockroom-cli guide
+stockroom-cli --help
+stockroom-cli commands --search snapshot
+stockroom-cli commands --json
+stockroom-cli describe package.version
+stockroom-cli schema
+stockroom-cli inspect
+stockroom-cli run --cmd 'package.list={"kind":"runtimes","installation":"user"}'
+stockroom-cli run --cmd 'data.list={"state":"leftover"}'
+stockroom-cli run --cmd 'override.list={"state":"broken"}'
 ```
 
 `guide` prints a short workflow for the headless commands and the live GUI controls. `commands` prints a table by default. `--json` includes parameter schemas and examples. `describe ID` prints one catalog entry as JSON. `schema` prints the JSON Schema for a complete command request. Unknown command IDs, fields, enum values, and wrong parameter types are errors. Schemas and examples are generated from the same Rust types that parse requests.
@@ -31,10 +31,10 @@ Read commands may read Flatpak metadata or contact a remote when requested. They
 
 ```sh
 # Substitute an exact installed reference from package.list.
-warehouse-cosmic-cli run --cmd 'package.mask={"installation":"user","reference":"app/org.example.App/x86_64/stable","enabled":true}'
+stockroom-cli run --cmd 'package.mask={"installation":"user","reference":"app/org.example.App/x86_64/stable","enabled":true}'
 
 # Perform the same operation after reviewing the returned plan.
-warehouse-cosmic-cli run --apply --cmd 'package.mask={"installation":"user","reference":"app/org.example.App/x86_64/stable","enabled":true}'
+stockroom-cli run --apply --cmd 'package.mask={"installation":"user","reference":"app/org.example.App/x86_64/stable","enabled":true}'
 ```
 
 Without `--apply`, every mutating command returns `mode: "dry_run"`, a description, Flatpak argument arrays, and whether system authorization is required. Filesystem operations describe their snapshot, Trash, or recovery action instead of inventing a shell command. A dry run makes no package or app-data changes. `--report` explicitly writes the requested result file.
@@ -58,8 +58,8 @@ Repeated `--cmd` values execute in their given order. Alternatively, `--script` 
 Text scripts accept `command.id={"parameter":"value"}` or one full JSON request per line. Blank lines and lines beginning with `#` are ignored. Every request is parsed before the first command runs. Target resolution happens just before each step, so a later step can refer to a package installed by an earlier applied step.
 
 ```sh
-warehouse-cosmic-cli run --script examples/audit.json
-warehouse-cosmic-cli run --script my-changes.json --apply --report /absolute/new-report.json
+stockroom-cli run --script examples/audit.json
+stockroom-cli run --script my-changes.json --apply --report /absolute/new-report.json
 ```
 
 Execution stops on the first failure. Earlier successful mutations remain applied. A version-change failure restores the masks it removed, and a snapshot restore stages extraction before replacing current data. These protections do not make an entire script transactional. Do not automatically retry a failed mutation; inspect the result and recorded state first.
@@ -70,7 +70,7 @@ Execution stops on the first failure. Earlier successful mutations remain applie
 
 ```json
 {
-  "schema": "warehouse-cosmic/1",
+  "schema": "stockroom/1",
   "ok": true,
   "results": [{"command":"data.list","mode":"read","data":[],"warnings":[]}],
   "error": null
@@ -96,7 +96,7 @@ The schema identifier changes if meanings change; new optional fields may be add
 By default, explicit local CLI paths use the caller's filesystem permissions. To confine externally supplied paths:
 
 ```sh
-warehouse-cosmic-cli run --script import.json --apply \
+stockroom-cli run --script import.json --apply \
   --automation-read-root /absolute/in \
   --automation-write-root /absolute/out
 ```

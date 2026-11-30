@@ -8,13 +8,13 @@ Dragging files onto the window's page area does the same as opening them. While 
 
 Normal launches share one application instance. Opening another package file forwards it to the existing window and presents its install review. Additional files join an open review without resetting the chosen installation. Files opened during a package operation wait until that operation finishes. Desktop activation tokens are forwarded to the running application so the compositor can present it.
 
-Explicit file opens and `ui start` request standard Wayland activation (xdg-activation) for the window, the same on every desktop. Whether a minimized window comes forward is the compositor's decision. If you need to force it in a test, the repo-only helpers can: `warehouse-cosmic-cosmic present` on COSMIC and `warehouse-cosmic-kde present` on KDE Plasma (see [GUI CLI](ui-cli.md#if-youre-on-cosmic)).
+Explicit file opens and `ui start` request standard Wayland activation (xdg-activation) for the window, the same on every desktop. Whether a minimized window comes forward is the compositor's decision. If you need to force it in a test, the repo-only helpers can: `stockroom-cosmic present` on COSMIC and `stockroom-kde present` on KDE Plasma (see [GUI CLI](ui-cli.md#if-youre-on-cosmic)).
 
 `ui start` reuses that normal instance. Tests can explicitly start a separate instance with `ui start --config-dir PATH`; the config must include the shared COSMIC theme directory. Renderer captures are also isolated.
 
-Warehouse COSMIC remembers its last normal window size and whether it closed windowed, maximized or fullscreen. Maximized/fullscreen dimensions do not replace the normal size. A minimized window reopens visibly. The compositor decides window position and may constrain dimensions to fit the current monitor.
+Stockroom remembers its last normal window size and whether it closed windowed, maximized or fullscreen. Maximized/fullscreen dimensions do not replace the normal size. A minimized window reopens visibly. The compositor decides window position and may constrain dimensions to fit the current monitor.
 
-Window state is saved atomically on a normal close in `~/.var/app/dev.nilltadios.WarehouseCosmic/config/warehouse-cosmic/window-state.json`. A changed previous file is retained with a timestamped backup. Theme preferences remain in their separate file. Capture instances use predictable dimensions and do not save over window preferences.
+Window state is saved atomically on a normal close in `~/.var/app/dev.nilltadios.Stockroom/config/stockroom/window-state.json`. A changed previous file is retained with a timestamped backup. Theme preferences remain in their separate file. Capture instances use predictable dimensions and do not save over window preferences.
 
 If you're testing on KDE Plasma, you can also run these KWin-based checks. Run `uv run --python 3.15 verification/check-install-review-flatpak.py` for actual bundle-review captures and unchanged-host-state checks. Run `uv run --python 3.15 verification/check-window-state-flatpak.py` for real close/reopen cycles. The latter isolates config while preserving shared COSMIC themes, checks the fixture's process environment before changing any KWin window, and closes only its own test windows.
 

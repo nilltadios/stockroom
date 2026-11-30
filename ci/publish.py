@@ -34,7 +34,7 @@ ostree_commit = subprocess.check_output(["ostree", f"--repo={repo}", "rev-parse"
 pub = subprocess.check_output(["gpg", "--batch", "--export", key])
 if not pub:
     raise SystemExit("Signing public key not found")
-with tempfile.TemporaryDirectory(prefix="warehouse-verify-") as keyring:
+with tempfile.TemporaryDirectory(prefix="stockroom-verify-") as keyring:
     os.chmod(keyring, 0o700)
     # OSTree reads an exported legacy keyring, not GnuPG's newer keybox format.
     (pathlib.Path(keyring) / "pubring.gpg").write_bytes(pub)
@@ -48,9 +48,9 @@ gpg = base64.b64encode(pub).decode()
 fingerprint = subprocess.check_output(["gpg", "--batch", "--with-colons", "--fingerprint", key], text=True).split("fpr:::::::::", 1)[1].split(":", 1)[0]
 fingerprint = " ".join(fingerprint[i:i + 4] for i in range(0, len(fingerprint), 4))
 common = f"Url={base}repo/\nHomepage={base}\nIcon={base}icon.png\nGPGKey={gpg}\n"
-remote_file = "warehouse-cosmic.flatpakrepo"
-(site / remote_file).write_text("[Flatpak Repo]\nTitle=Warehouse COSMIC\nComment=Manage Flatpak apps, remotes and app data\nDescription=Signed Warehouse COSMIC releases\n" + common)
-(site / f"{app}.flatpakref").write_text(f"[Flatpak Ref]\nTitle=Warehouse COSMIC\nName={app}\nBranch=stable\nSuggestRemoteName=warehouse-cosmic\nIsRuntime=false\nRuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo\n" + common)
+remote_file = "stockroom.flatpakrepo"
+(site / remote_file).write_text("[Flatpak Repo]\nTitle=Stockroom\nComment=Manage Flatpak apps, remotes and app data\nDescription=Signed Stockroom releases\n" + common)
+(site / f"{app}.flatpakref").write_text(f"[Flatpak Ref]\nTitle=Stockroom\nName={app}\nBranch=stable\nSuggestRemoteName=stockroom\nIsRuntime=false\nRuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo\n" + common)
 shutil.copy2(root / "resources" / f"{app}.svg", site / "icon.svg")
 # Software stores render PNG icons more reliably than SVG.
 shutil.copy2(root / "resources" / f"{app}.png", site / "icon.png")
@@ -59,9 +59,9 @@ published = datetime.datetime.now(datetime.timezone.utc)
 state = {**inputs, "source_commit": commit, "ostree_commit": ostree_commit,
          "published_at": published.isoformat(), "base_url": base, "signing_key": fingerprint.replace(" ", "")}
 (site / "state.json").write_text(json.dumps(state, indent=2) + "\n")
-repo_name = os.environ.get("GITHUB_REPOSITORY", "nilltadios/warehouse-cosmic")
+repo_name = os.environ.get("GITHUB_REPOSITORY", "nilltadios/stockroom")
 values = {
-    "APP": app, "REMOTE": "warehouse-cosmic", "REPO_FILE": remote_file, "BASE": base,
+    "APP": app, "REMOTE": "stockroom", "REPO_FILE": remote_file, "BASE": base,
     "VERSION": str(inputs["version"]), "RUNTIME": inputs["runtime_version"],
     "PUBLISHED": published.date().isoformat(), "COMMIT": commit, "COMMIT_SHORT": commit[:12],
     "OSTREE_SHORT": ostree_commit[:12], "FINGERPRINT": fingerprint,

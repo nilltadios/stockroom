@@ -10,7 +10,7 @@ import tarfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
 out = root / "verification/flatpak-packaging"
-app = "dev.nilltadios.WarehouseCosmic"
+app = "dev.nilltadios.Stockroom"
 checks = []
 def run(name, args):
     result = subprocess.run(args, cwd=root, text=True, capture_output=True)
@@ -55,7 +55,7 @@ passed = (all(c["exit_status"] == 0 for c in checks) and normal["passed"] and co
           and settings["installed_commit"] == exported
           and all(value["passed"] and value["installed_commit"] == exported for value in desktop_checks.values()))
 report = {
-    "schema": "warehouse-cosmic-flatpak-verification/1",
+    "schema": "stockroom-flatpak-verification/1",
     "collected_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     "local_build_install_and_checks_passed": passed,
     "reproduce": "uv run --python 3.15 verification/finalize-flatpak.py",
@@ -63,14 +63,14 @@ report = {
     "clippy_log": str(out / "clippy-ui-cli.log"), "checks": checks,
     "installed": normal,
     "installed_matches_latest_export": normal["commit"] == exported,
-    "binary_sha256": digest(pathlib.Path(location) / "files/bin/warehouse-cosmic"),
+    "binary_sha256": digest(pathlib.Path(location) / "files/bin/stockroom"),
     "bundle": {"path": str(bundle), "sha256": digest(bundle), "bytes": bundle.stat().st_size},
     "consumer_fixture": consumer,
     "settings": settings,
     "desktop_checks": desktop_checks,
     "popular_remote_sources": presets,
     "header_tooltips": {"implementation": "src/app.rs::header_tooltip", "position": "Bottom", "gap_logical_pixels": 8,
-                        "buttons": ["Warehouse COSMIC", "Toggle sidebar", "Refresh", "Settings", "About Warehouse COSMIC"],
+                        "buttons": ["Stockroom", "Toggle sidebar", "Refresh", "Settings", "About Stockroom"],
                         "manual_check": "Hover each named header button at normal and narrow window widths. The label should sit below the button with a clear gap."},
     "consumer_archive_matches": source_matches,
     "consumer_backend_sources_match_current": core,
@@ -78,7 +78,7 @@ report = {
     "runtime_evidence": [str(out / "runtime.txt"), str(out / "runtime-remote.txt"), str(out / "sdk.txt"), str(out / "sdk-remote.txt")],
     "toolchain_and_crates": str(root / "verification/dependencies.json"),
     "normal_icon_evidence": settings["captures"][0]["capture"],
-    "source_backups": [str(out / "inputs-before-about-data-filter"), str(out / "inputs-before-narrow-capture"), str(out / "inputs-before-kde-presentation"), str(out / "inputs-before-header-logo"), str(out / "inputs-before-single-instance"), "/home/nilllinux22/Documents/warehouse-cosmic-tests/2026-10-27/warehouse-cosmic/backups"],
+    "source_backups": [str(out / "inputs-before-about-data-filter"), str(out / "inputs-before-narrow-capture"), str(out / "inputs-before-kde-presentation"), str(out / "inputs-before-header-logo"), str(out / "inputs-before-single-instance"), "/home/nilllinux22/Documents/stockroom-tests/2026-10-27/stockroom/backups"],
     "rollback": "Restore the saved source files, then rebuild and reinstall the Flatpak with the documented packaging scripts. The previous prepared inputs are retained under verification/flatpak-packaging/inputs-before-theme-fix.",
     "running_instances": instances.strip().splitlines(),
     "publication": {"workflow_prepared": True, "public_deployment_performed": False,
@@ -92,7 +92,7 @@ report = {
         {"issue": "Source archive was extracted with one path component stripped", "fix": "Set strip-components=0 for the app archive", "log": str(out / "build-final.log")},
         {"issue": "Instance cleanup query ran before Flatpak retired the renderer", "fix": "Bounded wait after captures; never close a user window", "log": str(out / "consumer-test.log")},
         {"issue": "Isolated runtime path masked missing normal-install icon access", "fix": "Explicit read-only user Flatpak directory grant and a normal-install regression check", "log": str(out / "installed-icon-access.log")},
-        {"issue": "Stored Light choice rendered a dark palette when COSMIC Light config was missing", "fix": "Validate the loaded palette, build the requested fallback and keep explicit choices independent of desktop mode", "evidence": "/home/nilllinux22/Documents/warehouse-cosmic-tests/2026-10-27/warehouse-cosmic/settings-y88kp1qk"},
+        {"issue": "Stored Light choice rendered a dark palette when COSMIC Light config was missing", "fix": "Validate the loaded palette, build the requested fallback and keep explicit choices independent of desktop mode", "evidence": "/home/nilllinux22/Documents/stockroom-tests/2026-10-27/stockroom/settings-y88kp1qk"},
         {"issue": "Debug capture target outside permitted home was unavailable", "fix": "Save debug captures inside the home task bundle", "log": str(out / "installed-icons-capture.log")}
     ],
     "limitations": ["Interactive system PolicyKit authorization and native file chooser/clipboard mouse interaction were not automatically exercised.",

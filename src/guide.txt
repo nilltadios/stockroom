@@ -1,8 +1,8 @@
-Warehouse COSMIC: agent guide
+Stockroom: agent guide
 
-warehouse-cosmic-cli manages Flatpak apps, remotes, app data and snapshots.
+stockroom-cli manages Flatpak apps, remotes, app data and snapshots.
 It works in two ways: directly, without a window (1), or by operating the
-open Warehouse COSMIC window like a person would (2).
+open Stockroom window like a person would (2).
 
 1. Direct commands (no window needed). Same backend as the GUI.
    commands --json            every command id, effects and parameter schema
@@ -57,11 +57,11 @@ Rules
 - Do not retry a failed mutation blindly: read its report and the new state first.
 
 For the installed Flatpak, prefix every command with:
-  flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic
+  flatpak run --command=stockroom-cli dev.nilltadios.Stockroom
 
 Full documentation, printed by this CLI:
   docs                       list topics
   docs cli                   command contract, scripts, exit codes, file roots, recovery
   docs agents                plan / apply / verify workflow
   docs ui-cli                operating and testing the live window
-Online: https://github.com/nilltadios/warehouse-cosmic/tree/main/docs
+Online: https://github.com/nilltadios/stockroom/tree/main/docs

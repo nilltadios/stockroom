@@ -9,7 +9,7 @@ import json
 import pathlib
 import shutil
 root = pathlib.Path(__file__).resolve().parents[1]
-name = "dev.nilltadios.WarehouseCosmic.json"
+name = "dev.nilltadios.Stockroom.json"
 path = root / "flatpak/build-inputs" / name
 canonical = json.loads((root / "flatpak" / name).read_text())
 prepared = json.loads(path.read_text())

@@ -1,17 +1,17 @@
-# Warehouse COSMIC
+# Stockroom
 
-Manage your Flatpak apps, remotes and app data from one native COSMIC app. Inspired by [Warehouse](https://github.com/flattool/warehouse), rewritten in Rust with libcosmic, and usable by scripts and AI agents through a command-line tool.
+Manage your Flatpak apps, remotes and app data in one native app built with Rust and libcosmic for the COSMIC™ desktop. Inspired by [Warehouse](https://github.com/flattool/warehouse), and usable by scripts and AI agents through a command-line tool.
 
 ## Install
 
-**One click:** open [the install file](https://nilltadios.github.io/warehouse-cosmic/dev.nilltadios.WarehouseCosmic.flatpakref) in COSMIC Store, Discover or GNOME Software.
+**One click:** open [the install file](https://nilltadios.github.io/stockroom/dev.nilltadios.Stockroom.flatpakref) in COSMIC Store, Discover or GNOME Software.
 
 **Terminal:**
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists warehouse-cosmic https://nilltadios.github.io/warehouse-cosmic/warehouse-cosmic.flatpakrepo
-flatpak install --user warehouse-cosmic dev.nilltadios.WarehouseCosmic
+flatpak remote-add --user --if-not-exists stockroom https://nilltadios.github.io/stockroom/stockroom.flatpakrepo
+flatpak install --user stockroom dev.nilltadios.Stockroom
 ```
 
 Updates arrive through `flatpak update`, COSMIC Store, Discover or GNOME Software like any other app.
@@ -19,7 +19,7 @@ Updates arrive through `flatpak update`, COSMIC Store, Discover or GNOME Softwar
 **Installed it from a downloaded `.flatpak` file?** That copy never updates. Add the remote (second command above), then switch to it. Your settings and data are kept:
 
 ```sh
-flatpak install --user --reinstall warehouse-cosmic dev.nilltadios.WarehouseCosmic
+flatpak install --user --reinstall stockroom dev.nilltadios.Stockroom
 ```
 
 Use `--system` instead of `--user` in every command if you installed it system-wide.
@@ -27,7 +27,7 @@ Use `--system` instead of `--user` in every command if you installed it system-w
 **Signing key fingerprint:** `E3CD 796A EED6 8D6D 4747  362A 4174 B10F A66F C268`. To compare it with the key the site serves:
 
 ```sh
-curl -s https://nilltadios.github.io/warehouse-cosmic/warehouse-cosmic.flatpakrepo | sed -n 's/^GPGKey=//p' | base64 -d | gpg --show-keys
+curl -s https://nilltadios.github.io/stockroom/stockroom.flatpakrepo | sed -n 's/^GPGKey=//p' | base64 -d | gpg --show-keys
 ```
 
 A Flatpak manager needs broad access to your Flatpak installations and app data; [here's what each permission is for](docs/flatpak.md#host-access-and-app-data).
@@ -44,10 +44,10 @@ Nothing is deleted permanently: removed data goes to your desktop Trash, and res
 
 ## Command line and AI agents
 
-The app ships with `warehouse-cosmic-cli`, which can do everything without opening a window, and can also inspect and click through a running window.
+The app ships with `stockroom-cli`, which can do everything without opening a window, and can also inspect and click through a running window.
 
 ```sh
-flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic guide
+flatpak run --command=stockroom-cli dev.nilltadios.Stockroom guide
 ```
 
 `guide` is the starting point. Changes are shown as a plan first and only happen with `--apply`. See the [CLI guide](docs/cli.md), the [agent workflow](docs/agents.md) and the [live GUI controls](docs/ui-cli.md).
@@ -55,7 +55,7 @@ flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic guide
 ## Build from source
 
 ```sh
-cargo run --locked --bin warehouse-cosmic
+cargo run --locked --bin stockroom
 ```
 
 To build the Flatpak, use `flatpak/build.sh`, or `flatpak/build.sh --dev` for faster local builds. See [development](docs/development.md) for prerequisites and tests, and [Flatpak distribution](docs/flatpak.md) for packaging and publishing.
@@ -68,4 +68,4 @@ To build the Flatpak, use `flatpak/build.sh`, or `flatpak/build.sh --dev` for fa
 
 ## License
 
-GPL-3.0-or-later. This is an independent project and isn't maintained by the Warehouse developers.
+GPL-3.0-or-later. This is an independent project and isn't affiliated with or endorsed by the Warehouse developers or System76.

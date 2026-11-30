@@ -16,18 +16,18 @@ from PIL import Image, ImageStat
 
 root = pathlib.Path(__file__).resolve().parents[1]
 area = root / "verification/flatpak-packaging"
-app = "dev.nilltadios.WarehouseCosmic"
-base = ["flatpak", "run", "--command=warehouse-cosmic-cli", app]
+app = "dev.nilltadios.Stockroom"
+base = ["flatpak", "run", "--command=stockroom-cli", app]
 client_path = os.environ.get("WAREHOUSE_TEST_UI_CLIENT")
 client = [client_path] if client_path else base
 helper = "on-screen.sh"
-task = pathlib.Path.home() / "Documents/warehouse-cosmic-tests/2026-10-27/warehouse-cosmic"
+task = pathlib.Path.home() / "Documents/stockroom-tests/2026-10-27/stockroom"
 output = pathlib.Path(tempfile.mkdtemp(prefix="ui-cli-", dir=task))
 config = output / "config"
-(config / "warehouse-cosmic").mkdir(parents=True)
+(config / "stockroom").mkdir(parents=True)
 (config / "cosmic").symlink_to(pathlib.Path.home() / ".config/cosmic", target_is_directory=True)
-(config / "warehouse-cosmic/window-state.json").write_text(json.dumps({"width":1100,"height":700,"mode":"windowed"}))
-bundle = output / "Warehouse-COSMIC-review-only.flatpak"
+(config / "stockroom/window-state.json").write_text(json.dumps({"width":1100,"height":700,"mode":"windowed"}))
+bundle = output / "Stockroom-review-only.flatpak"
 shutil.copy2(root / "flatpak/out" / (app + ".flatpak"), bundle)
 records = []
 captures = {}
@@ -175,7 +175,7 @@ try:
     ui(instance,"fullscreen","window","--mode","fullscreen")
     capture(instance,"fullscreen")
     close(instance)
-    saved = json.loads((config / "warehouse-cosmic/window-state.json").read_text())
+    saved = json.loads((config / "stockroom/window-state.json").read_text())
     assert saved["mode"] == "fullscreen" and saved["width"] == 1100 and saved["height"] == 700
     instance = start("reopen-private-gui")
     assert state(instance)["window"]["mode"] == "fullscreen"

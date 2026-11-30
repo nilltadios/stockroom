@@ -14,16 +14,16 @@ import tempfile
 import time
 
 root = pathlib.Path(__file__).resolve().parents[1]
-app = "dev.nilltadios.WarehouseCosmic"
+app = "dev.nilltadios.Stockroom"
 area = root / "verification/flatpak-packaging"
-task = pathlib.Path.home() / "Documents/warehouse-cosmic-tests/2026-10-27/warehouse-cosmic"
+task = pathlib.Path.home() / "Documents/stockroom-tests/2026-10-27/stockroom"
 output = pathlib.Path(tempfile.mkdtemp(prefix="single-instance-", dir=task))
 config = output / "config"
-(config / "warehouse-cosmic").mkdir(parents=True)
+(config / "stockroom").mkdir(parents=True)
 (config / "cosmic").symlink_to(pathlib.Path.home() / ".config/cosmic", target_is_directory=True)
-(config / "warehouse-cosmic/window-state.json").write_text(json.dumps({"width":1100,"height":700,"mode":"windowed"}))
+(config / "stockroom/window-state.json").write_text(json.dumps({"width":1100,"height":700,"mode":"windowed"}))
 instance = app + ".UI.test" + str(time.time_ns())
-base = ["flatpak","run","--command=warehouse-cosmic-cli",app]
+base = ["flatpak","run","--command=stockroom-cli",app]
 records = []
 process = None
 monitor = None
@@ -47,7 +47,7 @@ def names():
 def inspect(): return ui("inspect","inspect")["data"]["state"]
 
 def windows():
-    listing = json.loads(run("windows",["busctl","--user","--json=short","call","org.kde.KWin","/WindowsRunner","org.kde.krunner1","Match","s","Warehouse COSMIC"]))
+    listing = json.loads(run("windows",["busctl","--user","--json=short","call","org.kde.KWin","/WindowsRunner","org.kde.krunner1","Match","s","Stockroom"]))
     result = {}
     for entry in listing["data"][0]:
         identity = entry[0].removeprefix("0_")
@@ -66,11 +66,11 @@ assert primary["data"] == [False], "Normal app is already open. Leave it untouch
 before = host_state("host-before")
 existing = names()
 initial_windows = windows()
-bundle = output / "Warehouse-COSMIC-review-only.flatpak"
+bundle = output / "Stockroom-review-only.flatpak"
 shutil.copy2(root / "flatpak/out" / (app + ".flatpak"),bundle)
 desktop = pathlib.Path.home() / ".local/share/flatpak/exports/share/applications" / (app + ".desktop")
 try:
-    command = ["on-screen.sh","DP-1",app,"--","flatpak","run","--env=WAREHOUSE_COSMIC_UI_ISOLATED=0","--env=WAREHOUSE_COSMIC_UI_INSTANCE="+instance,"--command=env",app,"XDG_CONFIG_HOME="+str(config),"/app/bin/warehouse-cosmic"]
+    command = ["on-screen.sh","DP-1",app,"--","flatpak","run","--env=STOCKROOM_UI_ISOLATED=0","--env=STOCKROOM_UI_INSTANCE="+instance,"--command=env",app,"XDG_CONFIG_HOME="+str(config),"/app/bin/stockroom"]
     with (output / "primary.log").open("w") as log:
         process = subprocess.Popen(command,cwd=root,stdout=log,stderr=subprocess.STDOUT)
     records.append({"launch_command":command,"pid":process.pid})

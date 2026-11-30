@@ -2,7 +2,7 @@
 # Install the local package and make launchers use Flatpak. Default: dry run.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
-app=dev.nilltadios.WarehouseCosmic
+app=dev.nilltadios.Stockroom
 bundle="$PWD/flatpak/out/$app.flatpak"
 prefix="$HOME/.local"
 printf 'Install local Flatpak: %s\n' "$bundle"
@@ -13,13 +13,13 @@ test -f "$bundle"
 flatpak install --user --bundle --noninteractive -y "$bundle"
 stamp="$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$prefix/bin"
-for name in warehouse-cosmic warehouse-cosmic-cli; do
+for name in stockroom stockroom-cli; do
   dest="$prefix/bin/$name"
   if [[ -e "$dest" || -L "$dest" ]]; then mv -- "$dest" "$dest.native-backup-$stamp"; fi
-  if [[ "$name" == warehouse-cosmic ]]; then
+  if [[ "$name" == stockroom ]]; then
     printf '#!/bin/sh\nexec flatpak run %s "$@"\n' "$app" > "$dest"
   else
-    printf '#!/bin/sh\nexec flatpak run --command=warehouse-cosmic-cli %s "$@"\n' "$app" > "$dest"
+    printf '#!/bin/sh\nexec flatpak run --command=stockroom-cli %s "$@"\n' "$app" > "$dest"
   fi
   chmod 755 "$dest"
 done

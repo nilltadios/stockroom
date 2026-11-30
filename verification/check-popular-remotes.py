@@ -28,7 +28,7 @@ def fetch(preset):
     record = {"name": preset["name"], "source_url": source, "fetch_url": url,
               "fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
     try:
-        request = urllib.request.Request(url, headers={"User-Agent": "WarehouseCosmic-PresetCheck/1"})
+        request = urllib.request.Request(url, headers={"User-Agent": "Stockroom-PresetCheck/1"})
         with urllib.request.urlopen(request, timeout=30) as response:
             data = response.read()
             record.update({"http_status": response.status, "final_url": response.url})

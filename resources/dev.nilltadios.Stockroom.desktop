@@ -1,13 +1,13 @@
 [Desktop Entry]
 Type=Application
-Name=Warehouse COSMIC
+Name=Stockroom
 Comment=Manage Flatpak apps with a native interface and CLI
-Exec=warehouse-cosmic %F
-Icon=dev.nilltadios.WarehouseCosmic
+Exec=stockroom %F
+Icon=dev.nilltadios.Stockroom
 Terminal=false
 Categories=System;PackageManager;
-Keywords=flatpak;warehouse;cosmic;snapshot;runtime;
+Keywords=flatpak;stockroom;snapshot;runtime;
 MimeType=application/vnd.flatpak;application/vnd.flatpak.ref;application/vnd.flatpak.repo;
 StartupNotify=true
-StartupWMClass=dev.nilltadios.WarehouseCosmic
+StartupWMClass=dev.nilltadios.Stockroom
 PrefersNonDefaultGPU=false

@@ -3,7 +3,7 @@
 //! toplevel protocols; real pointer input uses the standard RemoteDesktop
 //! portal. They are kept out of the app and its CLI, which behave the same on
 //! every desktop. Build with
-//! `cargo build --features cosmic-tools --bin warehouse-cosmic-cosmic`.
+//! `cargo build --features cosmic-tools --bin stockroom-cosmic`.
 use clap::{Parser, Subcommand};
 use cosmic_protocols::{
     toplevel_info::v1::client::{
@@ -14,7 +14,7 @@ use cosmic_protocols::{
 use futures_util::StreamExt;
 use serde_json::{Value, json};
 use std::{collections::HashMap, path::PathBuf, process::ExitCode, time::Duration};
-use warehouse_cosmic::{
+use stockroom::{
     ui_client,
     ui_protocol::{self as protocol, Request},
 };
@@ -38,15 +38,15 @@ use wayland_protocols::xdg::xdg_output::zv1::client::{
 };
 use zbus::{OwnedObjectPath, OwnedVariant as OwnedValue, Variant};
 
-const APP_ID: &str = "dev.nilltadios.WarehouseCosmic";
+const APP_ID: &str = "dev.nilltadios.Stockroom";
 
 #[derive(Parser)]
 #[command(
-    name = "warehouse-cosmic-cosmic",
-    about = "COSMIC test helpers for a running Warehouse COSMIC window: activation and monitor placement through COSMIC's toplevel protocols, real pointer input through the RemoteDesktop portal."
+    name = "stockroom-cosmic",
+    about = "COSMIC test helpers for a running Stockroom window: activation and monitor placement through COSMIC's toplevel protocols, real pointer input through the RemoteDesktop portal."
 )]
 struct Cli {
-    /// Exact instance from `warehouse-cosmic-cli ui instances`.
+    /// Exact instance from `stockroom-cli ui instances`.
     #[arg(long, global = true)]
     instance: Option<String>,
     #[command(subcommand)]
@@ -436,9 +436,9 @@ impl Desktop {
             .collect();
         match windows.as_slice() {
             [window] => Ok(window),
-            [] => Err("No Warehouse COSMIC window is open".into()),
+            [] => Err("No Stockroom window is open".into()),
             list => Err(format!(
-                "{} Warehouse COSMIC windows are open; close the others so the helper acts on the right one",
+                "{} Stockroom windows are open; close the others so the helper acts on the right one",
                 list.len()
             )),
         }
@@ -535,7 +535,7 @@ fn token_file() -> PathBuf {
         .unwrap_or_else(|| {
             PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".local/state")
         })
-        .join("warehouse-cosmic/remote-desktop-token")
+        .join("stockroom/remote-desktop-token")
 }
 /// Call a portal method that answers through a Request object's Response signal.
 async fn request<B>(
@@ -705,7 +705,7 @@ impl Remote {
         if streams.is_empty() {
             return Err("The portal reported no monitor positions".into());
         }
-        if std::env::var_os("WAREHOUSE_COSMIC_DEBUG").is_some() {
+        if std::env::var_os("STOCKROOM_DEBUG").is_some() {
             for s in &streams {
                 eprintln!(
                     "stream node {} at {},{} size {}x{}",
@@ -738,7 +738,7 @@ impl Remote {
     /// Move to a global logical point. Stream positions are logical, while
     /// stream sizes and pointer coordinates are in the stream's pixels.
     async fn move_to(&self, x: f64, y: f64, widths: &[((i32, i32), i32)]) -> Result<(), String> {
-        if std::env::var_os("WAREHOUSE_COSMIC_DEBUG").is_some() {
+        if std::env::var_os("STOCKROOM_DEBUG").is_some() {
             eprintln!("move to global {x},{y}");
         }
         let stream = self

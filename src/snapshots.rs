@@ -467,7 +467,7 @@ mod tests {
     fn own_data_snapshot_excludes_the_snapshot_library() {
         let (_temp, mut paths) = setup();
         let source = paths.app_data("org.example.App").unwrap();
-        paths.data = source.join("data/warehouse-cosmic");
+        paths.data = source.join("data/stockroom");
         fs::create_dir_all(paths.snapshots()).unwrap();
         fs::write(paths.snapshots().join("existing-archive"), b"exclude").unwrap();
         fs::write(source.join("settings"), b"keep").unwrap();
@@ -483,7 +483,7 @@ mod tests {
         assert!(
             !names
                 .iter()
-                .any(|path| path.starts_with("data/warehouse-cosmic/Snapshots"))
+                .any(|path| path.starts_with("data/stockroom/Snapshots"))
         );
     }
     #[test]

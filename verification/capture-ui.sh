@@ -3,13 +3,13 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 monitor="${1:-DP-1}"
-output="${CAPTURE_OUTPUT:-$HOME/Documents/warehouse-cosmic-tests/$(date +%Y-%m-%d)/warehouse-cosmic/captures-$(date +%Y%m%d-%H%M%S)}"
+output="${CAPTURE_OUTPUT:-$HOME/Documents/stockroom-tests/$(date +%Y-%m-%d)/stockroom/captures-$(date +%Y%m%d-%H%M%S)}"
 mkdir -p "$output"
 printf '%s\n' "$output" > verification/last-captures.txt
 helper=on-screen.sh
-app=dev.nilltadios.WarehouseCosmic
+app=dev.nilltadios.Stockroom
 location="$(flatpak info --user --show-location "$app")"
-sha256sum "$location/files/bin/warehouse-cosmic" > "$output/binary.sha256"
+sha256sum "$location/files/bin/stockroom" > "$output/binary.sha256"
 flatpak info --user "$app" > "$output/installed-info.txt"
 (pgrep -x warehouse-cosmi || true) | sort > "$output/existing-pids.txt"
 kscreen-doctor -j > "$output/monitors.json"

@@ -2,7 +2,7 @@
 
 The reference is Warehouse 2.2.0 (`io.github.flattool.Warehouse`, Flathub). The comparison below was rechecked on 2026-10-28 against that release's installed Python sources (`share/warehouse/src`), not only against screenshots.
 
-| Warehouse workflow | Warehouse COSMIC |
+| Warehouse workflow | Stockroom |
 |---|---|
 | Packages sidebar, list and details | Same three-column organization with libcosmic widgets and exported Flatpak icons |
 | Search | Name, ID, branch, remote and version text |
@@ -34,7 +34,7 @@ The reference is Warehouse 2.2.0 (`io.github.flattool.Warehouse`, Flathub). The 
 
 ## Additions beyond Warehouse
 
-- A headless CLI with typed schemas, dry-run plans and durable reports (`warehouse-cosmic-cli guide`).
+- A headless CLI with typed schemas, dry-run plans and durable reports (`stockroom-cli guide`).
 - A live GUI control surface: every visible control is listed with a label and the authorization it needs, and the page content and dialog contents are readable as JSON (`ui inspect`). See [GUI CLI](ui-cli.md).
 - Pending installs may mix remotes and installations; each group keeps its own remote and scope.
 - Snapshot archives can be opened or dropped to import them.

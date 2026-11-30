@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Warehouse COSMIC: manage Flatpak apps, remotes and app data in a native COSMIC app. Signed builds that update through COSMIC Store, Discover, GNOME Software and flatpak update.">
-<title>Warehouse COSMIC</title>
+<meta name="description" content="Stockroom: manage Flatpak apps, remotes and app data in a native app built with libcosmic for the COSMIC™ desktop. Signed builds that update through COSMIC Store, Discover, GNOME Software and flatpak update.">
+<title>Stockroom</title>
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +60,7 @@
     margin: .3rem 0 0; font: 900 clamp(3.6rem, 13vw, 8.2rem)/.84 var(--display);
     letter-spacing: .01em; text-transform: uppercase; text-shadow: 6px 6px 0 var(--black);
   }
-  h1 span { display: block; color: var(--red); }
+  h1 span { color: var(--red); }
   .lede { max-width: 34rem; margin: 1.2rem 0 1.6rem; font-size: 1.15rem; }
   .lede b { color: #fff; }
   .version { display: inline-block; padding: .1rem .5rem; font: 600 .95rem var(--mono); color: var(--black); background: var(--text); }
@@ -153,16 +153,16 @@
 <header>
   <div class="wrap hero">
     <div>
-      <div class="tag rise d1"><span class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Signed Flatpak for COSMIC</div>
-      <h1 class="rise d2">Warehouse <span>COSMIC</span></h1>
+      <div class="tag rise d1"><span class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Signed Flatpak for the COSMIC™ desktop</div>
+      <h1 class="rise d2">Stock<span>room</span></h1>
       <p class="lede rise d3">Manage your <b>Flatpak apps, remotes and app data</b> in one native app. Updates arrive through COSMIC Store, Discover, GNOME Software and <code>flatpak update</code>. Current build <span class="version">@VERSION@</span></p>
       <div class="actions rise d4">
-        <a class="btn primary" href="@APP@.flatpakref">Install Warehouse COSMIC &rarr;</a>
+        <a class="btn primary" href="@APP@.flatpakref">Install Stockroom &rarr;</a>
         <a class="btn ghost" href="@REPO_FILE@">Add the repo only</a>
       </div>
       <p class="hint rise d4"><b>Install</b> downloads a small file. Open it and COSMIC Store, Discover or GNOME Software takes it from there.</p>
     </div>
-    <div class="badge rise d2"><img src="icon.svg" alt="Warehouse COSMIC icon: a red storage rack with blue and red boxes"></div>
+    <div class="badge rise d2"><img src="icon.svg" alt="Stockroom icon: a red storage rack with blue and red boxes"></div>
   </div>
 </header>
 
@@ -194,7 +194,7 @@
       <h2>Installed from a downloaded file?</h2>
       <p>A copy installed from a <code>.flatpak</code> file never updates. Add the repo (first command above), then switch the installed app over. Only the app files are replaced. Your settings and snapshots in <code>~/.var/app/@APP@</code> stay.</p>
       <div class="cmd"><pre>flatpak install --user --reinstall @REMOTE@ @APP@</pre><button class="copy" type="button">Copy</button></div>
-      <div class="note"><b>System-wide install?</b> The repo and the app must be in the same installation. If Warehouse COSMIC is installed system-wide, replace <code>--user</code> with <code>--system</code> in every command.</div>
+      <div class="note"><b>System-wide install?</b> The repo and the app must be in the same installation. If Stockroom is installed system-wide, replace <code>--user</code> with <code>--system</code> in every command.</div>
     </div>
   </section>
 
@@ -203,7 +203,7 @@
     <div>
       <h2>Check it worked</h2>
       <p>The second column must say <code>@REMOTE@</code>. Anything else means updates will not reach you; run step 02.</p>
-      <div class="cmd"><pre>flatpak list --app --columns=application,origin,version | grep -i warehousecosmic</pre><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><pre>flatpak list --app --columns=application,origin,version | grep -i stockroom</pre><button class="copy" type="button">Copy</button></div>
       <div class="cmd out"><pre>@APP@   @REMOTE@   @VERSION@</pre></div>
     </div>
   </section>
@@ -239,8 +239,8 @@
     <div class="num">06</div>
     <div>
       <h2>Scripts and AI agents</h2>
-      <p>The app includes <code>warehouse-cosmic-cli</code>. It works without a window and can also inspect and click through a running one. Changes are shown as a plan first and only happen with <code>--apply</code>. Start here:</p>
-      <div class="cmd"><pre>flatpak run --command=warehouse-cosmic-cli @APP@ guide</pre><button class="copy" type="button">Copy</button></div>
+      <p>The app includes <code>stockroom-cli</code>. It works without a window and can also inspect and click through a running one. Changes are shown as a plan first and only happen with <code>--apply</code>. Start here:</p>
+      <div class="cmd"><pre>flatpak run --command=stockroom-cli @APP@ guide</pre><button class="copy" type="button">Copy</button></div>
     </div>
   </section>
 
@@ -266,7 +266,7 @@
 
 <footer class="wrap">
   Built and signed by GitHub Actions from <a href="@REPO_URL@">@REPO_NAME@</a>. Machine-readable build info: <a href="state.json">state.json</a>.
-  GPL-3.0-or-later. Inspired by <a href="https://github.com/flattool/warehouse">Warehouse</a>; an independent project, not maintained by the Warehouse developers.
+  GPL-3.0-or-later. Inspired by <a href="https://github.com/flattool/warehouse">Warehouse</a> and built with libcosmic for the COSMIC™ desktop. Independent third-party project; not affiliated with or endorsed by the Warehouse developers or System76.
 </footer>
 
 <script>

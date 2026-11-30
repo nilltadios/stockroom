@@ -13,11 +13,11 @@ from PIL import Image
 
 root = pathlib.Path(__file__).resolve().parents[1]
 area = root / "verification/flatpak-packaging"
-app = "dev.nilltadios.WarehouseCosmic"
-task = pathlib.Path.home() / "Documents/warehouse-cosmic-tests/2026-10-27/warehouse-cosmic"
+app = "dev.nilltadios.Stockroom"
+task = pathlib.Path.home() / "Documents/stockroom-tests/2026-10-27/stockroom"
 output = pathlib.Path(tempfile.mkdtemp(prefix="install-review-", dir=task))
 source = root / "flatpak/out" / (app + ".flatpak")
-bundle = output / "Warehouse-COSMIC.flatpak"
+bundle = output / "Stockroom.flatpak"
 shutil.copy2(source, bundle)
 other = output / "A-second-package-with-a-long-filename-to-check-wrapping-in-the-review-dialog.flatpak"
 shutil.copy2(source, other)
@@ -32,7 +32,7 @@ def run(name, args):
     return result.stdout
 
 def inventory(name):
-    data = json.loads(run(name, ["flatpak", "run", "--command=warehouse-cosmic-cli", app, "inspect"]))["results"][0]["data"]
+    data = json.loads(run(name, ["flatpak", "run", "--command=stockroom-cli", app, "inspect"]))["results"][0]["data"]
     return {key:data[key] for key in ("packages", "remotes")}
 
 before = inventory("before")

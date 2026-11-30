@@ -1,6 +1,6 @@
 # Custom distribution channels
 
-Warehouse COSMIC uses Flatpak's installed origin and installation scope. It does not assume that an application comes from Flathub. Signature checks, runtime installation, extra-data downloads, checksum checks, and `apply_extra` hooks remain Flatpak's responsibility.
+Stockroom uses Flatpak's installed origin and installation scope. It does not assume that an application comes from Flathub. Signature checks, runtime installation, extra-data downloads, checksum checks, and `apply_extra` hooks remain Flatpak's responsibility.
 
 ## Parsec autobuild
 
@@ -20,16 +20,16 @@ The graphical app can open the downloaded install file, add its repo file, searc
 Read and plan through the standalone CLI:
 
 ```sh
-warehouse-cosmic-cli run --cmd 'package.update-check={"installation":"user","reference":"app/com.parsecgaming.parsec/x86_64/stable"}'
-warehouse-cosmic-cli run --cmd 'package.update={"installation":"user","references":["app/com.parsecgaming.parsec/x86_64/stable"]}'
-warehouse-cosmic-cli run --cmd 'package.reinstall={"installation":"user","reference":"app/com.parsecgaming.parsec/x86_64/stable","remote":"parsec-autobuild"}'
+stockroom-cli run --cmd 'package.update-check={"installation":"user","reference":"app/com.parsecgaming.parsec/x86_64/stable"}'
+stockroom-cli run --cmd 'package.update={"installation":"user","references":["app/com.parsecgaming.parsec/x86_64/stable"]}'
+stockroom-cli run --cmd 'package.reinstall={"installation":"user","reference":"app/com.parsecgaming.parsec/x86_64/stable","remote":"parsec-autobuild"}'
 ```
 
 The last two commands are plans. `--apply` performs the requested action. They are separate operations: updating uses the current origin, while reinstalling can change it. Package masks prevent normal updates until explicitly removed.
 
-This publisher creates a fresh repository with one commit for each build. An older commit can disappear from the remote, so version rollback is available only when the remote still serves the requested commit and its required extra data. Warehouse COSMIC shows the history returned by Flatpak; it does not invent an archive of unpublished or pruned versions. A data snapshot backs up settings and login data, not the application's package files or its remote history.
+This publisher creates a fresh repository with one commit for each build. An older commit can disappear from the remote, so version rollback is available only when the remote still serves the requested commit and its required extra data. Stockroom shows the history returned by Flatpak; it does not invent an archive of unpublished or pruned versions. A data snapshot backs up settings and login data, not the application's package files or its remote history.
 
-The manager's Wayland renderer does not change the managed app's display permissions. Parsec can keep its existing X11 configuration while Warehouse COSMIC runs on Wayland.
+The manager's Wayland renderer does not change the managed app's display permissions. Parsec can keep its existing X11 configuration while Stockroom runs on Wayland.
 
 ## Verification
 

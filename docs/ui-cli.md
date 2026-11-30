@@ -1,21 +1,21 @@
 # Controlling and testing the GUI
 
-The `ui` commands control an actual running Warehouse COSMIC window. The window provides a desktop D-Bus interface while it is open. Backend package commands remain usable with the GUI closed.
+The `ui` commands control an actual running Stockroom window. The window provides a desktop D-Bus interface while it is open. Backend package commands remain usable with the GUI closed.
 
 For the installed Flatpak, prefix these commands with:
 
 ```sh
-flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic
+flatpak run --command=stockroom-cli dev.nilltadios.Stockroom
 ```
 
 Discover the interface and select an instance:
 
 ```sh
-warehouse-cosmic-cli ui commands
-warehouse-cosmic-cli ui schema
-warehouse-cosmic-cli ui instances
-warehouse-cosmic-cli ui start
-warehouse-cosmic-cli ui --instance INSTANCE inspect
+stockroom-cli ui commands
+stockroom-cli ui schema
+stockroom-cli ui instances
+stockroom-cli ui start
+stockroom-cli ui --instance INSTANCE inspect
 ```
 
 If several windows are running, commands require an exact instance. This prevents tests from silently selecting another window. `ui wait` waits for inventory/detail reads and owned operations to finish.
@@ -45,22 +45,22 @@ Control IDs are stable and readable, for example `package.uninstall`, `uninstall
 ## Reproduce a UI issue
 
 ```sh
-warehouse-cosmic-cli ui --instance INSTANCE navigate remotes
-warehouse-cosmic-cli ui --instance INSTANCE activate remotes.show-disabled
-warehouse-cosmic-cli ui --instance INSTANCE fill search flathub
-warehouse-cosmic-cli ui --instance INSTANCE capture /absolute/new-output.png
-warehouse-cosmic-cli ui --instance INSTANCE open /absolute/package.flatpak
-warehouse-cosmic-cli ui --instance INSTANCE drop "/absolute/My Package.flatpak"
-warehouse-cosmic-cli ui --instance INSTANCE activate install.scope:user
-warehouse-cosmic-cli ui --instance INSTANCE activate dialog.cancel
-warehouse-cosmic-cli ui --instance INSTANCE theme light
-warehouse-cosmic-cli ui --instance INSTANCE window --mode maximized
-warehouse-cosmic-cli ui --instance INSTANCE window --mode windowed --width 1100 --height 700
-warehouse-cosmic-cli ui --instance INSTANCE navigate install
-warehouse-cosmic-cli ui --instance INSTANCE activate install.remote:user:flathub
-warehouse-cosmic-cli ui --instance INSTANCE fill install.query flatseal
-warehouse-cosmic-cli ui --instance INSTANCE activate install.search
-warehouse-cosmic-cli ui --instance INSTANCE wait
+stockroom-cli ui --instance INSTANCE navigate remotes
+stockroom-cli ui --instance INSTANCE activate remotes.show-disabled
+stockroom-cli ui --instance INSTANCE fill search flathub
+stockroom-cli ui --instance INSTANCE capture /absolute/new-output.png
+stockroom-cli ui --instance INSTANCE open /absolute/package.flatpak
+stockroom-cli ui --instance INSTANCE drop "/absolute/My Package.flatpak"
+stockroom-cli ui --instance INSTANCE activate install.scope:user
+stockroom-cli ui --instance INSTANCE activate dialog.cancel
+stockroom-cli ui --instance INSTANCE theme light
+stockroom-cli ui --instance INSTANCE window --mode maximized
+stockroom-cli ui --instance INSTANCE window --mode windowed --width 1100 --height 700
+stockroom-cli ui --instance INSTANCE navigate install
+stockroom-cli ui --instance INSTANCE activate install.remote:user:flathub
+stockroom-cli ui --instance INSTANCE fill install.query flatseal
+stockroom-cli ui --instance INSTANCE activate install.search
+stockroom-cli ui --instance INSTANCE wait
 ```
 
 `activate`, also spelled `click`, invokes the same message handler as the named visible control. It tests GUI transitions and rendering rather than calling the backend behind the window. It is a semantic action, not a physical pointer click or keyboard typing test. Unavailable controls are refused.
@@ -73,7 +73,7 @@ Every package, data or snapshot change first opens a confirmation dialog. Openin
 
 ## What `ui` does not do
 
-`ui` controls only Warehouse COSMIC windows. It talks only to D-Bus names that start with `dev.nilltadios.WarehouseCosmic.UI.` and refuses any other target, and inside the Flatpak other apps' D-Bus services are not reachable at all. It cannot inspect or operate another application.
+`ui` controls only Stockroom windows. It talks only to D-Bus names that start with `dev.nilltadios.Stockroom.UI.` and refuses any other target, and inside the Flatpak other apps' D-Bus services are not reachable at all. It cannot inspect or operate another application.
 
 `ui` never moves your mouse, presses keys or uses the desktop's screenshot tools; it works the same on every Wayland desktop. Physical pointer and keyboard input, the native file chooser and a compositor drag from a file manager are outside it and need a person to check.
 
@@ -82,28 +82,28 @@ Every package, data or snapshot change first opens a confirmation dialog. Openin
 The repository also has optional COSMIC helpers with the same commands. They are not part of the app or the Flatpak; build them from a source checkout:
 
 ```sh
-cargo build --features cosmic-tools --bin warehouse-cosmic-cosmic
-target/debug/warehouse-cosmic-cosmic --instance INSTANCE hover header.settings --capture /absolute/settings-hover.png
-target/debug/warehouse-cosmic-cosmic --instance INSTANCE scroll --target content --pixels 400 --capture /absolute/scrolled.png
-target/debug/warehouse-cosmic-cosmic place DP-1
-target/debug/warehouse-cosmic-cosmic present
-target/debug/warehouse-cosmic-cosmic windows
+cargo build --features cosmic-tools --bin stockroom-cosmic
+target/debug/stockroom-cosmic --instance INSTANCE hover header.settings --capture /absolute/settings-hover.png
+target/debug/stockroom-cosmic --instance INSTANCE scroll --target content --pixels 400 --capture /absolute/scrolled.png
+target/debug/stockroom-cosmic place DP-1
+target/debug/stockroom-cosmic present
+target/debug/stockroom-cosmic windows
 ```
 
-`present` and `place` use COSMIC's toplevel-management and workspace protocols. `windows` lists the windows and monitors COSMIC reports. `hover` and `scroll` send real pointer input through the standard RemoteDesktop portal: the first run shows COSMIC's "allow remote control" dialog, and the approval is remembered in `~/.local/state/warehouse-cosmic/remote-desktop-token` until revoked. Like the KDE helpers, they confirm from the window's own `pointer` report that the input reached the requested control, fail rather than pretend, and leave the pointer where the test put it.
+`present` and `place` use COSMIC's toplevel-management and workspace protocols. `windows` lists the windows and monitors COSMIC reports. `hover` and `scroll` send real pointer input through the standard RemoteDesktop portal: the first run shows COSMIC's "allow remote control" dialog, and the approval is remembered in `~/.local/state/stockroom/remote-desktop-token` until revoked. Like the KDE helpers, they confirm from the window's own `pointer` report that the input reached the requested control, fail rather than pretend, and leave the pointer where the test put it.
 
-COSMIC does not report which process owns a window, so these helpers act only when exactly one Warehouse COSMIC window is open. Set `WAREHOUSE_COSMIC_DEBUG=1` to print the portal's monitor streams and the target coordinates. On other desktops every helper exits with an error saying it needs COSMIC.
+COSMIC does not report which process owns a window, so these helpers act only when exactly one Stockroom window is open. Set `STOCKROOM_DEBUG=1` to print the portal's monitor streams and the target coordinates. On other desktops every helper exits with an error saying it needs COSMIC.
 
 ## If you're on KDE Plasma
 
 The repository also has optional KDE Plasma helpers that use real pointer input and window placement through KWin. They are not part of the app or the Flatpak; build them from a source checkout:
 
 ```sh
-cargo build --features kde-tools --bin warehouse-cosmic-kde
-target/debug/warehouse-cosmic-kde --instance INSTANCE hover header.settings --capture /absolute/settings-hover.png
-target/debug/warehouse-cosmic-kde --instance INSTANCE scroll --target content --pixels 400 --capture /absolute/scrolled.png
-target/debug/warehouse-cosmic-kde --instance INSTANCE place DP-1
-target/debug/warehouse-cosmic-kde --instance INSTANCE present
+cargo build --features kde-tools --bin stockroom-kde
+target/debug/stockroom-kde --instance INSTANCE hover header.settings --capture /absolute/settings-hover.png
+target/debug/stockroom-kde --instance INSTANCE scroll --target content --pixels 400 --capture /absolute/scrolled.png
+target/debug/stockroom-kde --instance INSTANCE place DP-1
+target/debug/stockroom-kde --instance INSTANCE present
 ```
 
 `hover` and `scroll` send real pointer input through KWin's EIS interface (the `reis` library), then confirm from the window's own `pointer` report that the input reached the requested control. They fail rather than pretend if the compositor blocks input, and the pointer stays where the test left it. On other desktops every helper exits with an error saying it needs KDE Plasma.

@@ -12,7 +12,7 @@ import subprocess
 
 root = pathlib.Path(__file__).resolve().parents[1]
 out = root / "verification/flatpak-packaging"
-app = "dev.nilltadios.WarehouseCosmic"
+app = "dev.nilltadios.Stockroom"
 env = {k: v for k, v in os.environ.items() if k not in ("FLATPAK_USER_DIR", "FLATPAK_SYSTEM_DIR")}
 checks = []
 def run(name, *args):
@@ -32,7 +32,7 @@ run("normal-cosmic-theme-access", "flatpak", "run", "--command=sh", app, "-c",
 run("normal-icon-access", "flatpak", "run", "--command=sh", app, "-c",
     'set -eu; icons="$HOME/.local/share/flatpak/exports/share/icons/hicolor/128x128/apps"; test -r "$icons/ai.storyteller.artcraft-launcher.png"; test -r "$icons/ai.storyteller.deckcraft.png"; printf "PASS: real exported icons are readable\\n"')
 run("normal-host-trash-helper", "flatpak", "run", "--command=flatpak-spawn", app, "--host", "gio", "--version")
-catalog = json.loads(run("normal-catalog", "flatpak", "run", "--command=warehouse-cosmic-cli", app, "commands", "--json"))
+catalog = json.loads(run("normal-catalog", "flatpak", "run", "--command=stockroom-cli", app, "commands", "--json"))
 assert len(catalog["commands"]) == 27
 commit = run("normal-installed-commit", "flatpak", "info", "--user", "--show-commit", app).strip()
 runtime = run("normal-runtime", "flatpak", "info", "--user", "--show-runtime", app).strip()

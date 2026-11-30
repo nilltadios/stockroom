@@ -7,7 +7,7 @@ out.mkdir(exist_ok=True)
 def command(*args):
     return subprocess.check_output(args, cwd=root, text=True).strip()
 def fetch(url, name):
-    request = urllib.request.Request(url, headers={'User-Agent': 'warehouse-cosmic-dependency-check/1'})
+    request = urllib.request.Request(url, headers={'User-Agent': 'stockroom-dependency-check/1'})
     with urllib.request.urlopen(request, timeout=30) as response:
         body = response.read()
     (out / name).write_bytes(body)

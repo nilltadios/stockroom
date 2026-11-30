@@ -4,7 +4,7 @@
 # linux-computer-use skill's KWin helper (`lcu window geometry`), which acts
 # only on the window you name. The app never resizes or captures other apps.
 #
-#   target/debug/warehouse-cosmic-cli ui start --config-dir PRIVATE_DIR
+#   target/debug/stockroom-cli ui start --config-dir PRIVATE_DIR
 #   verification/layout-sweep.sh INSTANCE 'id:{KWIN-WINDOW-ID}' OUT_DIR [WxH ...]
 #
 # The window goes to the top-left of MONITOR (default DP-1). Sizes larger than
@@ -24,7 +24,7 @@ instance=$1 window=$2 out=$3
 shift 3
 sizes=("$@")
 [ ${#sizes[@]} -gt 0 ] || sizes=(1600x850 1240x800 940x560 768x820 600x720 480x800 1500x400 380x640)
-cli=${CLI:-$(dirname "$0")/../target/debug/warehouse-cosmic-cli}
+cli=${CLI:-$(dirname "$0")/../target/debug/stockroom-cli}
 lcu=${LCU:-$HOME/.claude/skills/linux-computer-use/lcu}
 monitor=${MONITOR:-DP-1} reserve=${RESERVE:-50}
 read -r x y mw mh < <("$lcu" capture screens |

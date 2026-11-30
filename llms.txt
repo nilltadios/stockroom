@@ -1,16 +1,16 @@
-# Warehouse COSMIC
+# Stockroom
 
 Native Rust/libcosmic Flatpak toolbox and standalone headless CLI.
 
-- CLI executable: warehouse-cosmic-cli
-- Flatpak CLI: flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic
-- Start here: warehouse-cosmic-cli guide
-- Full docs from the CLI: warehouse-cosmic-cli docs [llms|cli|agents|ui-cli|flatpak|parity|development]
-- Discover: warehouse-cosmic-cli commands --json
-- Describe: warehouse-cosmic-cli describe COMMAND
-- Request schema: warehouse-cosmic-cli schema
-- Run: warehouse-cosmic-cli run --cmd 'command.id={"params":"value"}'
-- Scripts: warehouse-cosmic-cli run --script job.json
+- CLI executable: stockroom-cli
+- Flatpak CLI: flatpak run --command=stockroom-cli dev.nilltadios.Stockroom
+- Start here: stockroom-cli guide
+- Full docs from the CLI: stockroom-cli docs [llms|cli|agents|ui-cli|flatpak|parity|development]
+- Discover: stockroom-cli commands --json
+- Describe: stockroom-cli describe COMMAND
+- Request schema: stockroom-cli schema
+- Run: stockroom-cli run --cmd 'command.id={"params":"value"}'
+- Scripts: stockroom-cli run --script job.json
 - Mutations are plans unless --apply is supplied.
 - System mutation also needs --allow-system and can show PolicyKit.
 - Backend commands work with the GUI closed.

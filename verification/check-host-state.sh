@@ -2,7 +2,7 @@
 # Compare invariant package/remote fields with the initial read-only inventory.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
-./target/debug/warehouse-cosmic-cli inspect > verification/host-inventory-final.json
+./target/debug/stockroom-cli inspect > verification/host-inventory-final.json
 # The new per-pattern mask/pin arrays were added after the initial snapshot.
 # Existing masked/pinned flags are still compared.
 jq -S '[(.packages | map(del(.masks,.pins))), .remotes]' verification/host-inventory.json > verification/host-before-state.json

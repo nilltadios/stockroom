@@ -5,12 +5,12 @@ from PIL import Image
 root = pathlib.Path(__file__).resolve().parents[1]
 out = root / 'verification' / 'launcher'
 out.mkdir(exist_ok=True)
-app_id = 'dev.nilltadios.WarehouseCosmic'
+app_id = 'dev.nilltadios.Stockroom'
 def command(*args):
     return subprocess.check_output(args, text=True)
 def matches():
-    data = json.loads(command('busctl', '--user', '--json=short', 'call', 'org.kde.KWin', '/WindowsRunner', 'org.kde.krunner1', 'Match', 's', 'Warehouse COSMIC'))
-    return [entry for entry in data['data'][0] if entry[1] == 'Warehouse COSMIC']
+    data = json.loads(command('busctl', '--user', '--json=short', 'call', 'org.kde.KWin', '/WindowsRunner', 'org.kde.krunner1', 'Match', 's', 'Stockroom'))
+    return [entry for entry in data['data'][0] if entry[1] == 'Stockroom']
 before = {entry[0] for entry in matches()}
 subprocess.run(['gtk-launch', app_id], check=True)
 window = None

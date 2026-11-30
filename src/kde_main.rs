@@ -2,22 +2,22 @@
 //! Repo-only KDE Plasma test helpers. They drive KWin directly (real pointer
 //! input through EIS, window placement and activation), so they are kept out
 //! of the app and its CLI, which behave the same on every desktop. Build with
-//! `cargo build --features kde-tools --bin warehouse-cosmic-kde`.
+//! `cargo build --features kde-tools --bin stockroom-kde`.
 use clap::{Parser, Subcommand};
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, path::PathBuf, process::ExitCode, time::Duration};
-use warehouse_cosmic::{
+use stockroom::{
     host, ui_client,
     ui_protocol::{self as protocol, Request},
 };
 
 #[derive(Parser)]
 #[command(
-    name = "warehouse-cosmic-kde",
-    about = "KDE Plasma test helpers for a running Warehouse COSMIC window: real pointer input, monitor placement and activation through KWin."
+    name = "stockroom-kde",
+    about = "KDE Plasma test helpers for a running Stockroom window: real pointer input, monitor placement and activation through KWin."
 )]
 struct Cli {
-    /// Exact instance from `warehouse-cosmic-cli ui instances`.
+    /// Exact instance from `stockroom-cli ui instances`.
     #[arg(long, global = true)]
     instance: Option<String>,
     #[command(subcommand)]
@@ -125,10 +125,7 @@ fn input(x: f64, y: f64, scroll: Option<f64>) -> Result<(), String> {
     let result = (|| {
         let context = ei::Context::new(stream).map_err(|e| e.to_string())?;
         let (connection, events) = context
-            .handshake_blocking(
-                "Warehouse COSMIC CLI GUI test",
-                ei::handshake::ContextType::Sender,
-            )
+            .handshake_blocking("Stockroom CLI GUI test", ei::handshake::ContextType::Sender)
             .map_err(|e| e.to_string())?;
         for event in events {
             match event.map_err(|e| e.to_string())? {
@@ -251,7 +248,7 @@ fn window(
                 "org.kde.krunner1",
                 "Match",
                 "s",
-                "Warehouse COSMIC",
+                "Stockroom",
             ],
         )?)
         .map_err(|e| e.to_string())?;
@@ -277,8 +274,7 @@ fn window(
                             .map(|(key, value)| (key.to_string(), value.to_string()))
                     })
                     .collect();
-                if data.get("resourceClass").map(String::as_str)
-                    == Some("dev.nilltadios.WarehouseCosmic")
+                if data.get("resourceClass").map(String::as_str) == Some("dev.nilltadios.Stockroom")
                     && data
                         .get("pid")
                         .and_then(|pid| pid.parse::<u32>().ok())
@@ -298,7 +294,7 @@ fn script(body: &str) -> Result<(), String> {
         .unwrap_or_else(|| {
             PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".cache")
         })
-        .join("warehouse-cosmic/ui");
+        .join("stockroom/ui");
     std::fs::create_dir_all(&cache).map_err(|e| e.to_string())?;
     let token = ui_client::new_instance().replace('.', "-");
     let path = cache.join(format!("{token}.js"));

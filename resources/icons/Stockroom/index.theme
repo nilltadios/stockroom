@@ -1,6 +1,6 @@
 [Icon Theme]
-Name=Warehouse COSMIC
-Comment=COSMIC fallback icons for Warehouse COSMIC
+Name=Stockroom
+Comment=Fallback symbolic icons for Stockroom
 Inherits=breeze,Adwaita,hicolor
 Directories=scalable/actions,scalable/apps,scalable/categories,scalable/devices,scalable/emblems,scalable/mimetypes,scalable/places,scalable/status
 

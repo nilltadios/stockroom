@@ -1,5 +1,7 @@
-Warehouse COSMIC is an independent Rust/libcosmic application inspired by
-flattool/Warehouse (https://github.com/flattool/warehouse), GPL-3.0-or-later.
+Stockroom is an independent Rust/libcosmic application for the COSMIC™ desktop,
+inspired by flattool/Warehouse (https://github.com/flattool/warehouse),
+GPL-3.0-or-later. It is not affiliated with or endorsed by the Warehouse
+developers or System76.
 Its five-page organization and snapshot interchange format follow Warehouse.
 The application icon is original SVG artwork created for this project.
 
@@ -7,7 +9,7 @@ The application-private fallback theme contains Cosmic Icons by System76,
 https://github.com/pop-os/cosmic-icons, licensed under CC-BY-SA-4.0.
 Its source revision, modifications and license are included beside the icons.
 
-The optional, repo-only KDE Plasma test helper (warehouse-cosmic-kde, built
+The optional, repo-only KDE Plasma test helper (stockroom-kde, built
 with the kde-tools feature and never shipped in the app) uses the pure Rust
 reis library, licensed under MIT; its notice is in
 resources/licenses/reis-MIT.txt. https://github.com/ids1024/reis

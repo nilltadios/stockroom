@@ -5,12 +5,12 @@ Desktops look in your own data folder (`$XDG_DATA_HOME`, normally `~/.local/shar
 - `~/.local/share/applications/APP_ID.desktop` replaces the app's launcher.
 - `~/.local/share/icons/THEME/SIZE/apps/APP_ID.{svg,png}` (and `APP_ID-symbolic.svg`) replaces its icon.
 
-Such files are left behind by an earlier native or `cargo install` of the app, a menu editor, a script, or a manual fix. Warehouse only runs `flatpak`, so these copies stay in effect after an install, uninstall, reinstall or change of package source. Two cases seen on one machine ([issue #1](https://github.com/nilltadios/warehouse-cosmic/issues/1)):
+Such files are left behind by an earlier native or `cargo install` of the app, a menu editor, a script, or a manual fix. Warehouse only runs `flatpak`, so these copies stay in effect after an install, uninstall, reinstall or change of package source. Two cases seen on one machine ([issue #1](https://github.com/nilltadios/stockroom/issues/1)):
 
 - An old launcher still ran `flatpak run --branch=master …` after the app moved to a `stable` remote, so opening it from the menu failed with `app/…/master not installed`.
 - An icon from a pre-Flatpak install hid the icon the Flatpak ships.
 
-## What Warehouse COSMIC shows
+## What Stockroom shows
 
 The app checks these files for installed apps, for apps with leftover data, and for apps an operation just removed. Symbolic links into Flatpak's own exports are Flatpak's files and are not reported. Launchers named after other apps that do not run Flatpak are not judged.
 
@@ -18,7 +18,7 @@ A launcher is **broken** when it runs `flatpak run` with a branch, architecture,
 
 The app prompts in two situations, with one panel for everything it found:
 
-- **After an install, update, version change, source change or uninstall in Warehouse COSMIC**: broken launchers and custom icons of exactly the apps that operation changed. Installs from `.flatpak` and `.flatpakref` files are covered by comparing the package list before and after, so Uninstall followed by dropping a bundle and Install asks twice: once about the leftover, once about the launcher that now breaks the new install.
+- **After an install, update, version change, source change or uninstall in Stockroom**: broken launchers and custom icons of exactly the apps that operation changed. Installs from `.flatpak` and `.flatpakref` files are covered by comparing the package list before and after, so Uninstall followed by dropping a bundle and Install asks twice: once about the leftover, once about the launcher that now breaks the new install.
 - **When the app starts or the list is refreshed**: broken launchers of installed apps, wherever they came from (an earlier version of this app, `flatpak` in a terminal, another store, a script). Custom icons and working launchers do not prompt here, because they are often deliberate.
 
 Each file in the panel has these choices:
@@ -40,10 +40,10 @@ Nothing is removed without a click. Open windows keep the icon the compositor re
 ## CLI
 
 ```sh
-warehouse-cosmic-cli run --cmd 'override.list={"state":"broken"}'
-warehouse-cosmic-cli run --cmd 'override.trash={"paths":["/home/USER/.local/share/applications/APP_ID.desktop"]}'           # plan
-warehouse-cosmic-cli run --apply --cmd 'override.trash={"paths":["/home/USER/.local/share/applications/APP_ID.desktop"]}'
-warehouse-cosmic-cli run --apply --cmd 'override.keep={"paths":["/home/USER/.local/share/icons/hicolor/scalable/apps/APP_ID.svg"],"keep":true}'
+stockroom-cli run --cmd 'override.list={"state":"broken"}'
+stockroom-cli run --cmd 'override.trash={"paths":["/home/USER/.local/share/applications/APP_ID.desktop"]}'           # plan
+stockroom-cli run --apply --cmd 'override.trash={"paths":["/home/USER/.local/share/applications/APP_ID.desktop"]}'
+stockroom-cli run --apply --cmd 'override.keep={"paths":["/home/USER/.local/share/icons/hicolor/scalable/apps/APP_ID.svg"],"keep":true}'
 ```
 
 `override.list` changes nothing; `state` is `all`, `broken` or `shadowing`, and `ids` limits it to some apps. `override.trash` and `override.keep` accept only paths `override.list` currently reports. In the GUI the same buttons are `ui` controls named `overrides.N.use` / `.keep` and `overrides.dismiss` (Not Now) in the panel, `package.override.N.*` on the app page and `data.override.N.*` under Leftover Data; `use` and `keep` need `--apply`. `ui inspect` reports `override_alerts`, and each package's `launcher_broken`.

@@ -66,7 +66,7 @@ pub fn directory() -> PathBuf {
         .unwrap_or_else(|| {
             PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".config")
         })
-        .join("warehouse-cosmic")
+        .join("stockroom")
 }
 fn path() -> PathBuf {
     directory().join("preferences.json")

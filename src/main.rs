@@ -6,7 +6,7 @@ mod smoke;
 mod ui_bridge;
 mod view_state;
 mod window_state;
-use warehouse_cosmic::{backend, snapshots};
+use stockroom::{backend, snapshots};
 fn main() -> cosmic::iced::Result {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("warn")).init();
     let mut flags = app::Flags::default();
@@ -15,7 +15,7 @@ fn main() -> cosmic::iced::Result {
         match arg.as_str() {
             "--help" | "-h" => {
                 println!(
-                    "Warehouse COSMIC\n\nwarehouse-cosmic [FILE.flatpak|FILE.flatpakref|FILE.flatpakrepo|FILE.tar.zst]\n  --inspect                Print a read-only inventory as JSON\n  --preview PAGE           Open a view for inspection\n  --capture FILE.png       Save the app's own render and exit\n  --smoke ROOT             Run the isolated backend fixture test\n  --help                   Show this help\n\nAgents and scripts: the warehouse-cosmic-cli command manages Flatpak without a window and\ncontrols this window (ui inspect / ui activate). Start with:\n  warehouse-cosmic-cli guide\n  flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic guide"
+                    "Stockroom\n\nstockroom [FILE.flatpak|FILE.flatpakref|FILE.flatpakrepo|FILE.tar.zst]\n  --inspect                Print a read-only inventory as JSON\n  --preview PAGE           Open a view for inspection\n  --capture FILE.png       Save the app's own render and exit\n  --smoke ROOT             Run the isolated backend fixture test\n  --help                   Show this help\n\nAgents and scripts: the stockroom-cli command manages Flatpak without a window and\ncontrols this window (ui inspect / ui activate). Start with:\n  stockroom-cli guide\n  flatpak run --command=stockroom-cli dev.nilltadios.Stockroom guide"
                 );
                 return Ok(());
             }
@@ -87,7 +87,7 @@ fn main() -> cosmic::iced::Result {
     };
     flags.activation_action = (!flags.open_files.is_empty()).then(|| "open-files".into());
     let isolated = flags.capture.is_some()
-        || std::env::var("WAREHOUSE_COSMIC_UI_ISOLATED").is_ok_and(|value| value == "1");
+        || std::env::var("STOCKROOM_UI_ISOLATED").is_ok_and(|value| value == "1");
     let settings = cosmic::app::Settings::default()
         .theme(preferences::load().unwrap_or_default().theme.theme())
         .size(size)
@@ -96,7 +96,7 @@ fn main() -> cosmic::iced::Result {
                 .min_width(window_state::MIN_WIDTH as f32)
                 .min_height(window_state::MIN_HEIGHT as f32),
         )
-        .default_icon_theme("WarehouseCosmic");
+        .default_icon_theme("Stockroom");
     if isolated {
         cosmic::app::run::<app::App>(settings, flags)
     } else {

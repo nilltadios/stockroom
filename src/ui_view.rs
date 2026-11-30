@@ -6,7 +6,7 @@ use super::*;
 use crate::ui_bridge::{Node, Pending, Tree};
 use cosmic::Application;
 use serde_json::{Value, json};
-use warehouse_cosmic::ui_protocol::{self as protocol, Request};
+use stockroom::ui_protocol::{self as protocol, Request};
 
 /// What activating a control requires beyond being visible.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -125,10 +125,10 @@ impl App {
             return self.dialog_controls(dialog);
         }
         let mut list = vec![
-            control("header.logo", "About Warehouse COSMIC", Message::About),
+            control("header.logo", "About Stockroom", Message::About),
             control("header.sidebar", "Toggle sidebar", Message::ToggleSidebar),
             control("header.settings", "Settings", Message::Settings),
-            control("header.about", "About Warehouse COSMIC", Message::About),
+            control("header.about", "About Stockroom", Message::About),
         ];
         if !self.loading {
             list.push(control("header.refresh", "Refresh", Message::Refresh));
@@ -1264,7 +1264,7 @@ impl App {
                 if files.is_empty()
                     || files
                         .iter()
-                        .any(|path| !path.is_absolute() || !warehouse_cosmic::host::is_file(path))
+                        .any(|path| !path.is_absolute() || !stockroom::host::is_file(path))
                 {
                     return failure("Choose existing absolute file paths".into());
                 }

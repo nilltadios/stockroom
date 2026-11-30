@@ -9,7 +9,7 @@ record="$run_dir/checks.jsonl"
 touch "$record"
 finish() {
   final_status=$?
-  jq -s --argjson exit "$final_status" '{schema:"warehouse-cosmic-verification/1",all_passed:($exit==0),exit_status:$exit,checks:.}' "$record" > "$run_dir/results.json"
+  jq -s --argjson exit "$final_status" '{schema:"stockroom-verification/1",all_passed:($exit==0),exit_status:$exit,checks:.}' "$record" > "$run_dir/results.json"
   printf 'Verification report: %s/results.json\n' "$run_dir"
 }
 trap finish EXIT
@@ -25,8 +25,8 @@ run_check format cargo fmt --all --check
 run_check tests cargo test --locked
 run_check clippy cargo clippy --all-targets --locked -- -D warnings
 run_check build cargo build --locked --bins
-run_check headless-build cargo check --locked --no-default-features --bin warehouse-cosmic-cli
-run_check software-build cargo check --locked --no-default-features --features gui --bin warehouse-cosmic
+run_check headless-build cargo check --locked --no-default-features --bin stockroom-cli
+run_check software-build cargo check --locked --no-default-features --features gui --bin stockroom
 run_check offline-flatpak ./verification/backend-smoke.sh
 run_check standalone-cli ./verification/verify-cli.sh
 run_check cli-reference ./verification/update-cli-reference.sh

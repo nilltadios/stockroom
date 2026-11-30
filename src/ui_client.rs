@@ -425,7 +425,7 @@ fn start(connection: &zbus::Connection, config_dir: Option<PathBuf>) -> Result<V
         .unwrap_or_else(|| {
             PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".cache")
         })
-        .join("warehouse-cosmic/ui");
+        .join("stockroom/ui");
     std::fs::create_dir_all(&logs).map_err(|e| e.to_string())?;
     let log_path = logs.join(format!(
         "{}.log",
@@ -444,39 +444,36 @@ fn start(connection: &zbus::Connection, config_dir: Option<PathBuf>) -> Result<V
             "--fork",
             "flatpak",
             "run",
-            &format!("--env=WAREHOUSE_COSMIC_UI_INSTANCE={instance}"),
+            &format!("--env=STOCKROOM_UI_INSTANCE={instance}"),
             &format!(
-                "--env=WAREHOUSE_COSMIC_UI_ISOLATED={}",
+                "--env=STOCKROOM_UI_ISOLATED={}",
                 if isolated { "1" } else { "0" }
             ),
         ]);
         if let Some(config) = config_dir {
             command.args([
                 "--command=env",
-                "dev.nilltadios.WarehouseCosmic",
+                "dev.nilltadios.Stockroom",
                 &format!(
                     "XDG_CONFIG_HOME={}",
                     std::fs::canonicalize(config)
                         .map_err(|e| e.to_string())?
                         .display()
                 ),
-                "/app/bin/warehouse-cosmic",
+                "/app/bin/stockroom",
             ]);
         } else {
-            command.arg("dev.nilltadios.WarehouseCosmic");
+            command.arg("dev.nilltadios.Stockroom");
         }
         command
     } else {
         let mut command = std::process::Command::new(
             std::env::current_exe()
                 .map_err(|e| e.to_string())?
-                .with_file_name("warehouse-cosmic"),
+                .with_file_name("stockroom"),
         );
-        command.env("WAREHOUSE_COSMIC_UI_INSTANCE", &instance);
-        command.env(
-            "WAREHOUSE_COSMIC_UI_ISOLATED",
-            if isolated { "1" } else { "0" },
-        );
+        command.env("STOCKROOM_UI_INSTANCE", &instance);
+        command.env("STOCKROOM_UI_ISOLATED", if isolated { "1" } else { "0" });
         if let Some(config) = config_dir {
             command.env(
                 "XDG_CONFIG_HOME",
@@ -515,10 +512,8 @@ fn primary_instance(connection: &zbus::Connection) -> Result<Option<String>, Str
         "/org/freedesktop/DBus",
         "org.freedesktop.DBus",
     )?;
-    let primary: Result<u32, _> = zbus::block_on(bus.call(
-        "GetConnectionUnixProcessID",
-        &("dev.nilltadios.WarehouseCosmic",),
-    ));
+    let primary: Result<u32, _> =
+        zbus::block_on(bus.call("GetConnectionUnixProcessID", &("dev.nilltadios.Stockroom",)));
     let Ok(primary) = primary else {
         return Ok(None);
     };
@@ -543,9 +538,9 @@ mod tests {
             "com.system76.CosmicFiles",
             "org.kde.KWin",
             ":1.42",
-            "dev.nilltadios.WarehouseCosmic",
-            "dev.nilltadios.WarehouseCosmic.UI.",
-            "dev.nilltadios.WarehouseCosmic.UI.i1.org.other",
+            "dev.nilltadios.Stockroom",
+            "dev.nilltadios.Stockroom.UI.",
+            "dev.nilltadios.Stockroom.UI.i1.org.other",
         ] {
             assert!(!is_own_instance(other), "{other} must be refused");
         }

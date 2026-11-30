@@ -2,7 +2,7 @@
 //! Presentation data for the remote manager. Adding a preset still needs review.
 use serde::Deserialize;
 use std::sync::LazyLock;
-use warehouse_cosmic::backend::Remote;
+use stockroom::backend::Remote;
 
 #[derive(Debug, Deserialize)]
 pub struct PopularRemote {

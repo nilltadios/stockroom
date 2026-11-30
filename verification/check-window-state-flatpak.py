@@ -12,16 +12,16 @@ import tempfile
 import time
 
 root = pathlib.Path(__file__).resolve().parents[1]
-app = "dev.nilltadios.WarehouseCosmic"
+app = "dev.nilltadios.Stockroom"
 area = root / "verification/flatpak-packaging"
-task = pathlib.Path.home() / "Documents/warehouse-cosmic-tests/2026-10-27/warehouse-cosmic"
+task = pathlib.Path.home() / "Documents/stockroom-tests/2026-10-27/stockroom"
 output = pathlib.Path(tempfile.mkdtemp(prefix="window-state-", dir=task))
 config = output / "config"
-(config / "warehouse-cosmic").mkdir(parents=True)
+(config / "stockroom").mkdir(parents=True)
 (config / "cosmic").symlink_to(pathlib.Path.home() / ".config/cosmic", target_is_directory=True)
-state_path = config / "warehouse-cosmic/window-state.json"
+state_path = config / "stockroom/window-state.json"
 state_path.write_text(json.dumps({"width":1100, "height":700, "mode":"windowed"}))
-actual = pathlib.Path.home() / (".var/app/" + app + "/config/warehouse-cosmic/window-state.json")
+actual = pathlib.Path.home() / (".var/app/" + app + "/config/stockroom/window-state.json")
 before = actual.read_bytes() if actual.exists() else None
 records = []
 observations = []
@@ -48,7 +48,7 @@ def ours(data):
         return False
 
 def find_window():
-    listing = json.loads(run(["busctl", "--user", "--json=short", "call", "org.kde.KWin", "/WindowsRunner", "org.kde.krunner1", "Match", "s", "Warehouse COSMIC"]))
+    listing = json.loads(run(["busctl", "--user", "--json=short", "call", "org.kde.KWin", "/WindowsRunner", "org.kde.krunner1", "Match", "s", "Stockroom"]))
     for entry in listing["data"][0]:
         identity = entry[0].removeprefix("0_")
         data = info(identity)
@@ -84,7 +84,7 @@ def action(identity, body):
 
 def launch(number):
     global process, current
-    command = ["on-screen.sh", "DP-1", app, "--", "flatpak", "run", "--env=WAREHOUSE_COSMIC_UI_ISOLATED=1", "--command=env", app, "XDG_CONFIG_HOME=" + str(config), "/app/bin/warehouse-cosmic", "--preview", "window-state-test"]
+    command = ["on-screen.sh", "DP-1", app, "--", "flatpak", "run", "--env=STOCKROOM_UI_ISOLATED=1", "--command=env", app, "XDG_CONFIG_HOME=" + str(config), "/app/bin/stockroom", "--preview", "window-state-test"]
     log = (output / ("launch-" + str(number) + ".log")).open("w")
     process = subprocess.Popen(command, cwd=root, stdout=log, stderr=subprocess.STDOUT)
     log.close()

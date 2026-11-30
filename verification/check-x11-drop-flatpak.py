@@ -305,8 +305,8 @@ def pick_display() -> str:
 
 def ui_cli(env: dict[str, str], instance: str, *args: str) -> dict:
     cmd = [
-        "flatpak", "run", "--user", "--command=warehouse-cosmic-cli",
-        "dev.nilltadios.WarehouseCosmic", "ui", "--instance", instance, *args,
+        "flatpak", "run", "--user", "--command=stockroom-cli",
+        "dev.nilltadios.Stockroom", "ui", "--instance", instance, *args,
     ]
     proc = subprocess.run(cmd, env=env, capture_output=True, text=True)
     if proc.returncode != 0:
@@ -356,12 +356,12 @@ def main() -> int:
 
         # Install dev Flatpak into private FLATPAK_USER_DIR only.
         subprocess.run(
-            ["flatpak", "remote-add", "--user", "--no-gpg-verify", "warehouse-cosmic-dev", f"file://{flatpak_repo}"],
+            ["flatpak", "remote-add", "--user", "--no-gpg-verify", "stockroom-dev", f"file://{flatpak_repo}"],
             env=env, check=True, capture_output=True, text=True,
         )
         subprocess.run(
             ["flatpak", "install", "--user", "--no-deps", "--noninteractive", "-y", "--reinstall",
-             "warehouse-cosmic-dev", "dev.nilltadios.WarehouseCosmic"],
+             "stockroom-dev", "dev.nilltadios.Stockroom"],
             env=env, check=True, capture_output=True, text=True,
         )
 
@@ -383,18 +383,18 @@ def main() -> int:
                 break
             time.sleep(0.05)
 
-        instance = f"dev.nilltadios.WarehouseCosmic.UI.xdnd{os.getpid()}"
+        instance = f"dev.nilltadios.Stockroom.UI.xdnd{os.getpid()}"
         log_path = workdir / "gui.log"
         with log_path.open("wb") as logf:
             app_proc = subprocess.Popen(
                 [
                     "flatpak", "run", "--user",
                     "--nosocket=wayland",
-                    "--env=WAREHOUSE_COSMIC_UI_INSTANCE=" + instance,
-                    "--env=WAREHOUSE_COSMIC_UI_ISOLATED=1",
-                    "--command=env", "dev.nilltadios.WarehouseCosmic",
+                    "--env=STOCKROOM_UI_INSTANCE=" + instance,
+                    "--env=STOCKROOM_UI_ISOLATED=1",
+                    "--command=env", "dev.nilltadios.Stockroom",
                     f"XDG_CONFIG_HOME={workdir / 'config'}",
-                    "/app/bin/warehouse-cosmic",
+                    "/app/bin/stockroom",
                 ],
                 env=env, stdout=logf, stderr=subprocess.STDOUT,
             )

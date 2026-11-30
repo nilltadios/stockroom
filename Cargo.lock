@@ -5009,6 +5009,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
+name = "stockroom"
+version = "0.4.0"
+dependencies = [
+ "clap",
+ "cosmic-protocols",
+ "ctrlc",
+ "env_logger",
+ "futures-util",
+ "image",
+ "libcosmic",
+ "reis",
+ "rustix 1.1.6",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "tar",
+ "tempfile",
+ "tokio",
+ "trash",
+ "url",
+ "wayland-client",
+ "wayland-protocols",
+ "zbus 6.1.0",
+ "zstd",
+]
+
+[[package]]
 name = "strict-num"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5648,33 +5675,6 @@ checksum = "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b"
 dependencies = [
  "same-file",
  "winapi-util",
-]
-
-[[package]]
-name = "warehouse-cosmic"
-version = "0.3.2"
-dependencies = [
- "clap",
- "cosmic-protocols",
- "ctrlc",
- "env_logger",
- "futures-util",
- "image",
- "libcosmic",
- "reis",
- "rustix 1.1.6",
- "schemars 1.2.3",
- "serde",
- "serde_json",
- "tar",
- "tempfile",
- "tokio",
- "trash",
- "url",
- "wayland-client",
- "wayland-protocols",
- "zbus 6.1.0",
- "zstd",
 ]
 
 [[package]]

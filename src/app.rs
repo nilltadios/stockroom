@@ -21,7 +21,7 @@ use std::{
     sync::atomic::Ordering,
     time::Duration,
 };
-use warehouse_cosmic::overrides::{self, Kind as OverrideKind, Override};
+use stockroom::overrides::{self, Kind as OverrideKind, Override};
 #[path = "ui_view.rs"]
 mod ui_view;
 
@@ -2383,7 +2383,7 @@ impl App {
             if !selection.contains(&file) {
                 self.file_sizes
                     .entry(file.clone())
-                    .or_insert_with(|| warehouse_cosmic::host::file_size(&file));
+                    .or_insert_with(|| stockroom::host::file_size(&file));
                 selection.push(file);
             }
         }
@@ -3341,7 +3341,7 @@ impl cosmic::Application for App {
     type Executor = cosmic::executor::Default;
     type Flags = Flags;
     type Message = Message;
-    const APP_ID: &'static str = "dev.nilltadios.WarehouseCosmic";
+    const APP_ID: &'static str = "dev.nilltadios.Stockroom";
     fn core(&self) -> &cosmic::Core {
         &self.core
     }
@@ -3436,20 +3436,17 @@ impl cosmic::Application for App {
             initial_window_mode: Some(state.mode),
             window_started: std::time::Instant::now(),
             capture_instance,
-            ui_instance: std::env::var("WAREHOUSE_COSMIC_UI_INSTANCE")
+            ui_instance: std::env::var("STOCKROOM_UI_INSTANCE")
                 .ok()
                 .filter(|name| {
-                    name.starts_with(warehouse_cosmic::ui_protocol::PREFIX)
+                    name.starts_with(stockroom::ui_protocol::PREFIX)
                         && zbus::names::WellKnownName::try_from(name.as_str()).is_ok()
                 })
-                .unwrap_or_else(warehouse_cosmic::ui_client::new_instance),
+                .unwrap_or_else(stockroom::ui_client::new_instance),
             ui_pointer: None,
             ui_pointer_serial: 0,
         };
-        let title = app.set_window_title(
-            "Warehouse COSMIC".into(),
-            app.core.main_window_id().unwrap(),
-        );
+        let title = app.set_window_title("Stockroom".into(), app.core.main_window_id().unwrap());
         let load = app.refresh();
         let window = app.core.main_window_id().unwrap();
         let restore: iced::Task<Message> = window_state::restore(state.mode, window);
@@ -3529,7 +3526,7 @@ impl cosmic::Application for App {
         vec![
             header_tooltip(
                 widget::button::icon(icon::from_svg_bytes(
-                    include_bytes!("../resources/dev.nilltadios.WarehouseCosmic.svg").as_slice(),
+                    include_bytes!("../resources/dev.nilltadios.Stockroom.svg").as_slice(),
                 ))
                 .icon_size(24)
                 .padding(4)
@@ -3537,8 +3534,8 @@ impl cosmic::Application for App {
                 .height(32)
                 .on_press(Message::About)
                 .id(widget::Id::new("header.logo"))
-                .name("Warehouse COSMIC"),
-                "Warehouse COSMIC",
+                .name("Stockroom"),
+                "Stockroom",
             ),
             header_tooltip(
                 widget::button::icon(icon::from_name(if self.core.nav_bar_active() {
@@ -3603,8 +3600,8 @@ impl cosmic::Application for App {
                 widget::button::icon(icon::from_name("help-about-symbolic"))
                     .on_press(Message::About)
                     .id(widget::Id::new("header.about"))
-                    .name("About Warehouse COSMIC"),
-                "About Warehouse COSMIC",
+                    .name("About Stockroom"),
+                "About Stockroom",
             ),
         ]
     }
@@ -3907,7 +3904,7 @@ impl cosmic::Application for App {
                 };
                 let body = if packages.iter().any(|p| p.id == Self::APP_ID) {
                     format!(
-                        "{body}\n\nThis includes Warehouse COSMIC itself. This window keeps working until you close it, but the app won't open again until you reinstall it."
+                        "{body}\n\nThis includes Stockroom itself. This window keeps working until you close it, but the app won't open again until you reinstall it."
                     )
                 } else {
                     body
@@ -3971,7 +3968,7 @@ impl cosmic::Application for App {
                     d = d.control(
                         widget::container(
                             widget::scrollable(widget::text::caption(if lines.is_empty() {
-                                "This change is made by Warehouse COSMIC directly, without a Flatpak command.".to_string()
+                                "This change is made by Stockroom directly, without a Flatpak command.".to_string()
                             } else {
                                 lines
                             }))
@@ -4414,8 +4411,11 @@ impl cosmic::Application for App {
                 .into()
             }
             Dialog::About => widget::dialog()
-                .title("Warehouse COSMIC")
-                .body("Manage Flatpak apps with a native graphical interface and CLI. Inspired by flattool/Warehouse and built with Rust and libcosmic.\n\nGPL-3.0-or-later · Version 0.1.0")
+                .title("Stockroom")
+                .body(format!(
+                    "Manage Flatpak apps with a native graphical interface and CLI. Inspired by flattool/Warehouse and built with Rust and libcosmic for the COSMIC™ desktop.\n\nIndependent third-party project; not affiliated with Warehouse or System76.\nGPL-3.0-or-later · Version {}",
+                    env!("CARGO_PKG_VERSION")
+                ))
                 .control(widget::text::caption(
                     "Shortcuts: Ctrl+P/M/D/S/I switch pages · Ctrl+F search · Ctrl+T filters · Ctrl+B select · Ctrl+A select all · Delete removes the selection after confirmation · Ctrl+O open files · Ctrl+R or F5 refresh · Ctrl+, settings · Escape goes back or closes",
                 ))
@@ -4447,7 +4447,7 @@ impl cosmic::Application for App {
                 }
             }
             Message::UiActivationToken(pending, token) => {
-                pending.respond(warehouse_cosmic::ui_protocol::success(
+                pending.respond(stockroom::ui_protocol::success(
                     serde_json::json!({"token":token}),
                 ));
             }

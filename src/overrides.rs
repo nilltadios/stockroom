@@ -580,7 +580,7 @@ mod tests {
                 .as_deref(),
             Some("test")
         );
-        assert!(flatpak_target("\"/home/u/.local/bin/warehouse-cosmic\" %F").is_none());
+        assert!(flatpak_target("\"/home/u/.local/bin/stockroom\" %F").is_none());
     }
 
     #[test]

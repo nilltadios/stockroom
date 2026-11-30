@@ -1,11 +1,11 @@
 [package]
-name = "warehouse-cosmic"
-version = "0.3.2"
+name = "stockroom"
+version = "0.4.0"
 edition = "2024"
 rust-version = "1.99"
 license = "GPL-3.0-or-later"
-description = "A native Rust and libcosmic toolbox for Flatpak"
-default-run = "warehouse-cosmic"
+description = "Flatpak toolbox and automation CLI built with libcosmic for the COSMIC™ desktop"
+default-run = "stockroom"
 
 [features]
 default = ["gui", "gpu"]
@@ -58,20 +58,20 @@ codegen-units = 256
 incremental = true
 
 [[bin]]
-name = "warehouse-cosmic"
+name = "stockroom"
 path = "src/main.rs"
 required-features = ["gui"]
 
 [[bin]]
-name = "warehouse-cosmic-cli"
+name = "stockroom-cli"
 path = "src/cli_main.rs"
 
 [[bin]]
-name = "warehouse-cosmic-kde"
+name = "stockroom-kde"
 path = "src/kde_main.rs"
 required-features = ["kde-tools"]
 
 [[bin]]
-name = "warehouse-cosmic-cosmic"
+name = "stockroom-cosmic"
 path = "src/cosmic_main.rs"
 required-features = ["cosmic-tools"]

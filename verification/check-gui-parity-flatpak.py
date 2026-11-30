@@ -21,16 +21,16 @@ import time
 from PIL import Image
 
 root = pathlib.Path(__file__).resolve().parents[1]
-app = "dev.nilltadios.WarehouseCosmic"
-base = ["flatpak", "run", "--command=warehouse-cosmic-cli", app]
+app = "dev.nilltadios.Stockroom"
+base = ["flatpak", "run", "--command=stockroom-cli", app]
 # Development iterations may point at another CLI; reports record which was used.
 client = [os.environ["WAREHOUSE_TEST_UI_CLIENT"]] if os.environ.get("WAREHOUSE_TEST_UI_CLIENT") else base
 output = root / "verification" / time.strftime("checks-gui-%Y%m%d-%H%M%S")
 output.mkdir(parents=True)
 config = output / "config"
-(config / "warehouse-cosmic").mkdir(parents=True)
+(config / "stockroom").mkdir(parents=True)
 (config / "cosmic").symlink_to(pathlib.Path.home() / ".config/cosmic", target_is_directory=True)
-(config / "warehouse-cosmic/window-state.json").write_text(json.dumps({"width": 1180, "height": 760, "mode": "windowed"}))
+(config / "stockroom/window-state.json").write_text(json.dumps({"width": 1180, "height": 760, "mode": "windowed"}))
 records, captures, checks, owned = [], {}, [], []
 
 
@@ -255,7 +255,7 @@ try:
     # Narrow layouts. Live resizing depends on the compositor (a tiling COSMIC
     # session may refuse it), so fresh capture processes start at the minimum
     # width (window_state::MIN_WIDTH).
-    gui = [str(pathlib.Path(client[0]).with_name("warehouse-cosmic"))] if client is not base else ["flatpak", "run", app]
+    gui = [str(pathlib.Path(client[0]).with_name("stockroom"))] if client is not base else ["flatpak", "run", app]
     wide = captures["data-active-dark"]["size"][0]
     for page in ("install", "data", "snapshots", "packages"):
         path = output / f"narrow-{page}.png"

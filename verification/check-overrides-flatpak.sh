@@ -14,7 +14,7 @@
 # rewrites DIR/share/applications/mimeinfo.cache. Exits non-zero on a failed check.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
-app=dev.nilltadios.WarehouseCosmic
+app=dev.nilltadios.Stockroom
 dir=$(realpath -m "$1")
 case "$dir" in "$HOME"/*) ;; *) echo "DIR must be under \$HOME (sandbox access)" >&2; exit 2 ;; esac
 [ ! -e "$dir" ] || { echo "$dir exists; pick a new DIR" >&2; exit 2; }
@@ -38,11 +38,11 @@ printf '[Desktop Entry]\nExec=flatpak run org.example.LeftoverFixture\nX-Flatpak
 touch -d '2000-01-01' "$dir/share/applications/mimeinfo.cache"
 
 export FLATPAK_USER_DIR=$dir/installation FLATPAK_SYSTEM_DIR=$HOME/.local/share/flatpak
-flatpak remote-add --user --no-gpg-verify warehouse-cosmic-dev "file://$repo"
-flatpak install --user --no-deps --noninteractive -y warehouse-cosmic-dev "$app" > "$dir/install.log" 2>&1
+flatpak remote-add --user --no-gpg-verify stockroom-dev "file://$repo"
+flatpak install --user --no-deps --noninteractive -y stockroom-dev "$app" > "$dir/install.log" 2>&1
 flatpak info --user "$app" | grep -E '^ *(Ref|Commit):' | tee "$dir/installed.txt"
 sandbox=(--user --env=HOST_XDG_DATA_HOME="$dir/share" --env=XDG_DATA_HOME="$dir/appdata" --env=XDG_CONFIG_HOME="$dir/config")
-cli() { flatpak run "${sandbox[@]}" --command=warehouse-cosmic-cli "$app" "$@"; }
+cli() { flatpak run "${sandbox[@]}" --command=stockroom-cli "$app" "$@"; }
 
 cli run --cmd 'override.list={}' > "$dir/list.json"
 uv run --python 3.15 python -I - "$dir/list.json" "$launcher" "$icon" <<'EOF' || fail "override.list"
@@ -61,7 +61,7 @@ EOF
 # the display-only sample prompt; leftovers = the real Leftover Data list.
 # Each capture instance exits by itself.
 for page in packages overrides overrides-narrow leftovers; do
-    flatpak run "${sandbox[@]}" --env=WAREHOUSE_COSMIC_UI_ISOLATED=1 "$app" --preview "$page" --capture "$dir/$page.png" > "$dir/$page.log" 2>&1
+    flatpak run "${sandbox[@]}" --env=STOCKROOM_UI_ISOLATED=1 "$app" --preview "$page" --capture "$dir/$page.png" > "$dir/$page.log" 2>&1
     [ -s "$dir/$page.png" ] || fail "capture $page"
 done
 echo "PASS captures in $dir"

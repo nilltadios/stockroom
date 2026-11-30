@@ -7,7 +7,7 @@ import subprocess
 
 root = pathlib.Path(__file__).resolve().parents[1]
 area = root / "verification/flatpak-packaging"
-app = "dev.nilltadios.WarehouseCosmic"
+app = "dev.nilltadios.Stockroom"
 records = []
 def run(args):
     result = subprocess.run(args,cwd=root,text=True,capture_output=True,timeout=30)
@@ -15,11 +15,11 @@ def run(args):
     (area / "open-window-commands.json").write_text(json.dumps(records,indent=2)+"\n")
     assert result.returncode == 0, result.stderr
     return result.stdout
-state = json.loads(run(["flatpak","run","--command=warehouse-cosmic-cli",app,"ui","inspect"]))["data"]["state"]
+state = json.loads(run(["flatpak","run","--command=stockroom-cli",app,"ui","inspect"]))["data"]["state"]
 commit = run(["flatpak","info","--user","--show-commit",app]).strip()
 running = run(["flatpak","ps","--columns=instance,application,commit"])
 assert any(len(fields := line.split()) == 3 and fields[:2] == [state["flatpak_instance"],app] and commit.startswith(fields[2]) for line in running.splitlines())
-matches = json.loads(run(["busctl","--user","--json=short","call","org.kde.KWin","/WindowsRunner","org.kde.krunner1","Match","s","Warehouse COSMIC"]))["data"][0]
+matches = json.loads(run(["busctl","--user","--json=short","call","org.kde.KWin","/WindowsRunner","org.kde.krunner1","Match","s","Stockroom"]))["data"][0]
 windows = []
 for match in matches:
     identity = match[0].removeprefix("0_")

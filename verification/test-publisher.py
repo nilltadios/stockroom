@@ -16,7 +16,7 @@ root = pathlib.Path(__file__).resolve().parents[1]
 area = root / "verification/flatpak-packaging"
 area.mkdir(exist_ok=True)
 fixture = pathlib.Path(tempfile.mkdtemp(prefix="publisher-", dir=area))
-app = "dev.nilltadios.WarehouseCosmic"
+app = "dev.nilltadios.Stockroom"
 gnupg = fixture / "gnupg"
 gnupg.mkdir(mode=0o700)
 env = {**os.environ, "GNUPGHOME": str(gnupg), "LC_ALL": "C"}
@@ -57,7 +57,7 @@ try:
     assert state["ostree_commit"] == commit and state["runtime_version"] == "26.08"
     ref = configparser.ConfigParser(interpolation=None)
     ref.read(site / f"{app}.flatpakref")
-    assert ref["Flatpak Ref"]["SuggestRemoteName"] == "warehouse-cosmic"
+    assert ref["Flatpak Ref"]["SuggestRemoteName"] == "stockroom"
     assert ref["Flatpak Ref"]["RuntimeRepo"] == "https://dl.flathub.org/repo/flathub.flatpakrepo"
     pub = subprocess.check_output(["gpg", "--batch", "--export", key], env=env)
     assert base64.b64decode(ref["Flatpak Ref"]["GPGKey"]) == pub

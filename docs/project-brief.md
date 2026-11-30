@@ -1,6 +1,6 @@
-# Warehouse COSMIC project brief
+# Stockroom project brief
 
-Warehouse COSMIC is a native Rust and libcosmic Flatpak toolbox based on the workflows in [flattool/Warehouse](https://github.com/flattool/warehouse). The goal is to keep Warehouse's useful package, remote, app-data and snapshot management while fitting a COSMIC application and working well on this KDE Wayland desktop.
+Stockroom is a native Rust and libcosmic Flatpak toolbox based on the workflows in [flattool/Warehouse](https://github.com/flattool/warehouse). The goal is to keep Warehouse's useful package, remote, app-data and snapshot management while fitting a COSMIC application and working well on this KDE Wayland desktop.
 
 ## Intended product
 

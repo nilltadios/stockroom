@@ -32,11 +32,11 @@ def run(*args):
 checks_dir = pathlib.Path((out / "last-checks.txt").read_text().strip())
 captures = pathlib.Path((out / "last-captures.txt").read_text().strip())
 checks = read_json(checks_dir / "results.json")
-catalog = run(str(home / ".local/bin/warehouse-cosmic-cli"), "commands", "--json")
+catalog = run(str(home / ".local/bin/stockroom-cli"), "commands", "--json")
 (out / "installed-catalog.json").write_text(catalog.stdout)
 catalog_data = json.loads(catalog.stdout)
 installed = {}
-for name in ("warehouse-cosmic", "warehouse-cosmic-cli"):
+for name in ("stockroom", "stockroom-cli"):
     destination = home / ".local/bin" / name
     installed[name] = {
         "path": str(destination),
@@ -78,18 +78,18 @@ closed = processes.returncode == 1 and "io.github.flattool.Warehouse" not in fla
 desktop_log = (captures / "packages.log").read_text()
 adapter_match = re.search(r"Selected: AdapterInfo \{(.*?)\n    \}", desktop_log, re.S)
 adapter = adapter_match.group(0) if adapter_match else None
-wayland = 'set_app_id("dev.nilltadios.WarehouseCosmic")' in desktop_log
+wayland = 'set_app_id("dev.nilltadios.Stockroom")' in desktop_log
 pngs = sorted(captures.glob("*.png"))
 capture_hash = (captures / "binary.sha256").read_text().split()[0]
 deps = read_json(out / "dependencies.json")
 all_current = all(d.get("current", True) for d in deps["direct_dependencies"].values())
-icon = "dev.nilltadios.WarehouseCosmic.svg"
+icon = "dev.nilltadios.Stockroom.svg"
 icon_matches = sha(root / "resources" / icon) == sha(home / ".local/share/icons/hicolor/scalable/apps" / icon)
 launcher_log = (out / "launcher-probe-final.log").read_text()
 test_log = (checks_dir / "tests.log").read_text()
 test_count = sum(map(int, re.findall(r"test result: ok\. (\d+) passed", test_log)))
 report = {
-    "schema": "warehouse-cosmic-final/1",
+    "schema": "stockroom-final/1",
     "collected_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     "reproduce": "uv run --python 3.15 verification/finalize-report.py",
     "automated_checks": checks,
@@ -101,7 +101,7 @@ report = {
     "launcher_evidence": str(out / "launcher"),
     "desktop": {"native_wayland": wayland, "selected_adapter": adapter,
                 "capture_directory": str(captures), "capture_count": len(pngs),
-                "captured_release_matches_installed": capture_hash == installed["warehouse-cosmic"]["sha256"],
+                "captured_release_matches_installed": capture_hash == installed["stockroom"]["sha256"],
                 "screenshots": [{"path": str(p), "sha256": sha(p)} for p in pngs]},
     "dependencies": {"evidence": str(out / "dependencies.json"), "direct_crates_current": all_current,
                      "rust_matches_stable": deps["rustc"].removeprefix("rustc ") == deps["rust_latest_stable"],

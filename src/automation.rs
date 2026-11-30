@@ -19,10 +19,10 @@ use std::{
 
 #[derive(Parser)]
 #[command(
-    name = "warehouse-cosmic-cli",
+    name = "stockroom-cli",
     version,
     about = "Flatpak management and explicit GUI controls. Package mutations require --apply.",
-    long_about = "Warehouse COSMIC CLI uses the same Rust backend as the desktop app. Backend commands run without a window. The ui subcommands inspect and operate the open window.\n\nStart with `guide`; `docs` prints the full documentation. Discover backend commands with `commands --json` and the live window's controls with `ui inspect`. Package mutations require --apply. System mutations also require --allow-system and may show PolicyKit authorization."
+    long_about = "Stockroom CLI uses the same Rust backend as the desktop app. Backend commands run without a window. The ui subcommands inspect and operate the open window.\n\nStart with `guide`; `docs` prints the full documentation. Discover backend commands with `commands --json` and the live window's controls with `ui inspect`. Package mutations require --apply. System mutations also require --allow-system and may show PolicyKit authorization."
 )]
 struct Cli {
     #[command(subcommand)]
@@ -1069,7 +1069,7 @@ fn emit(value: &Value) -> io::Result<()> {
     writeln!(out)
 }
 fn envelope(results: Vec<Value>, failure: Option<&Error>) -> Value {
-    json!({"schema":"warehouse-cosmic/1","ok":failure.is_none(),"results":results,"error":failure})
+    json!({"schema":"stockroom/1","ok":failure.is_none(),"results":results,"error":failure})
 }
 fn canonical_root(path: Option<PathBuf>) -> Result<Option<PathBuf>> {
     path.map(|p| {
@@ -1139,12 +1139,12 @@ fn run_cli(cli: Cli) -> Result<Value> {
             let text = match topic.as_deref() {
                 None => {
                     let mut list =
-                        String::from("Documentation topics (warehouse-cosmic-cli docs TOPIC):\n");
+                        String::from("Documentation topics (stockroom-cli docs TOPIC):\n");
                     for (name, summary, _) in DOCS {
                         list.push_str(&format!("  {name:<12} {summary}\n"));
                     }
                     list.push_str(
-                        "Online: https://github.com/nilltadios/warehouse-cosmic/tree/main/docs\n",
+                        "Online: https://github.com/nilltadios/stockroom/tree/main/docs\n",
                     );
                     list
                 }
@@ -1191,7 +1191,7 @@ fn run_cli(cli: Cli) -> Result<Value> {
                 }
                 return Ok(Value::Null);
             }
-            Ok(json!({"schema":"warehouse-cosmic-commands/1","commands":entries}))
+            Ok(json!({"schema":"stockroom-commands/1","commands":entries}))
         }
         Action::Describe { command } => catalog()
             .into_iter()

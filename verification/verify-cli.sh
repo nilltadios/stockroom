@@ -3,13 +3,13 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 project="$PWD"
-cli="$project/target/debug/warehouse-cosmic-cli"
+cli="$project/target/debug/stockroom-cli"
 fixture="$(cat verification/last-fixture.txt)"
 test -f "$fixture/.warehouse-test-root"
 export HOME="$fixture/home" XDG_DATA_HOME="$fixture/data" XDG_CONFIG_HOME="$fixture/config" XDG_CACHE_HOME="$fixture/cache"
 unset DISPLAY WAYLAND_DISPLAY
 "$cli" commands --json > "$fixture/cli-catalog.json"
-jq -e '.schema == "warehouse-cosmic-commands/1" and (.commands | length == 27)' "$fixture/cli-catalog.json" > /dev/null
+jq -e '.schema == "stockroom-commands/1" and (.commands | length == 27)' "$fixture/cli-catalog.json" > /dev/null
 "$cli" describe package.uninstall > "$fixture/cli-describe.json"
 "$cli" schema > "$fixture/cli-schema.json"
 "$cli" run --script "$project/examples/audit.json" > "$fixture/cli-audit.json"
@@ -24,7 +24,7 @@ cmp "$fixture/masks-before" "$fixture/masks-after-plan"
 jq -e '.results[0].data.package.masked' "$fixture/cli-readback.json" > /dev/null
 "$cli" run --apply --cmd 'package.mask={"installation":"user","reference":"runtime/org.example.WarehousePlatform/x86_64/stable","enabled":false}' > "$fixture/cli-unmask.json"
 set +e
-flock "$XDG_DATA_HOME/warehouse-cosmic/operation.lock" "$cli" run --apply --cmd 'package.mask={"installation":"user","reference":"runtime/org.example.WarehousePlatform/x86_64/stable","enabled":true}' > "$fixture/cli-busy.json" 2> "$fixture/cli-busy.stderr"
+flock "$XDG_DATA_HOME/stockroom/operation.lock" "$cli" run --apply --cmd 'package.mask={"installation":"user","reference":"runtime/org.example.WarehousePlatform/x86_64/stable","enabled":true}' > "$fixture/cli-busy.json" 2> "$fixture/cli-busy.stderr"
 busy_status=$?
 "$cli" run --cmd 'data.list={"force":true}' > "$fixture/cli-invalid.json" 2> "$fixture/cli-invalid.stderr"
 invalid_status=$?

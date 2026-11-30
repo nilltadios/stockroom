@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 install_prefix="${HOME}/.local"
-app_id=dev.nilltadios.WarehouseCosmic
-files=("$install_prefix/bin/warehouse-cosmic" "$install_prefix/bin/warehouse-cosmic-cli" "$install_prefix/share/applications/$app_id.desktop" "$install_prefix/share/icons/hicolor/scalable/apps/$app_id.svg" "$install_prefix/share/icons/WarehouseCosmic" "$install_prefix/share/metainfo/$app_id.metainfo.xml")
+app_id=dev.nilltadios.Stockroom
+files=("$install_prefix/bin/stockroom" "$install_prefix/bin/stockroom-cli" "$install_prefix/share/applications/$app_id.desktop" "$install_prefix/share/icons/hicolor/scalable/apps/$app_id.svg" "$install_prefix/share/icons/Stockroom" "$install_prefix/share/metainfo/$app_id.metainfo.xml")
 printf 'Remove these installed application files:\n'
 printf '%s\n' "${files[@]}"
 if [[ "${1:-}" != --apply ]]; then printf 'Dry run. Add --apply to remove them. App data and backups remain.\n'; exit 0; fi

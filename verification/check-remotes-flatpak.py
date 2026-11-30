@@ -15,8 +15,8 @@ from PIL import Image
 
 root = pathlib.Path(__file__).resolve().parents[1]
 area = root / "verification/flatpak-packaging"
-app = "dev.nilltadios.WarehouseCosmic"
-task = pathlib.Path.home() / "Documents/warehouse-cosmic-tests/2026-10-27/warehouse-cosmic"
+app = "dev.nilltadios.Stockroom"
+task = pathlib.Path.home() / "Documents/stockroom-tests/2026-10-27/stockroom"
 output = pathlib.Path(tempfile.mkdtemp(prefix="remotes-", dir=task))
 records = []
 
@@ -33,7 +33,7 @@ def instances():
             if len(line.split()) == 2 and line.split()[0] == app}
 
 def inventory(name):
-    return json.loads(run(name, ["flatpak", "run", "--command=warehouse-cosmic-cli", app, "inspect"]))["results"][0]["data"]
+    return json.loads(run(name, ["flatpak", "run", "--command=stockroom-cli", app, "inspect"]))["results"][0]["data"]
 
 existing = instances()
 before = inventory("inventory-before")
@@ -45,7 +45,7 @@ for page in ("remotes", "remotes-narrow", "remotes-menu", "remotes-disabled", "r
     path = output / (page + ".png")
     instance = app + ".UI.capture" + uuid.uuid4().hex
     capture_names.append(instance)
-    run(page, [helper, "DP-1", app, "--", "flatpak", "run", "--env=WAREHOUSE_COSMIC_UI_INSTANCE="+instance, app, "--preview", page, "--capture", str(path)])
+    run(page, [helper, "DP-1", app, "--", "flatpak", "run", "--env=STOCKROOM_UI_INSTANCE="+instance, app, "--preview", page, "--capture", str(path)])
     with Image.open(path) as image:
         size = image.size
     assert min(size) > 500 and path.stat().st_size > 1000

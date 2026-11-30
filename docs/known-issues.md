@@ -10,7 +10,7 @@ The filter buttons look oversized and have excess horizontal space around their 
 
 To reproduce later:
 
-1. Open the installed Warehouse COSMIC Flatpak and select User Data.
+1. Open the installed Stockroom Flatpak and select User Data.
 2. Switch between Active Data and Leftover Data.
 3. Compare the buttons' widths, height and padding with their labels and nearby controls at normal and maximized window sizes.
 
@@ -30,11 +30,11 @@ Existing GUI checks verify filter switching and a visible background change. The
 
 ## WC-002. Dropping a .flatpak file does not open installation review
 
-Dragging a `.flatpak` file onto Warehouse COSMIC does not show the install UI. The reference Warehouse app opens its install review when a package is dropped, just as when the file is opened with Warehouse. This behavior is reported here and was not independently reproduced in this documentation-only session.
+Dragging a `.flatpak` file onto Stockroom does not show the install UI. The reference Warehouse app opens its install review when a package is dropped, just as when the file is opened with Warehouse. This behavior is reported here and was not independently reproduced in this documentation-only session.
 
 To reproduce later:
 
-1. Open the installed Warehouse COSMIC Flatpak on native Wayland.
+1. Open the installed Stockroom Flatpak on native Wayland.
 2. Drag a valid local `.flatpak` file from the file manager onto the existing app window and release it.
 3. Compare the result with opening the same file through the app's desktop launcher and with dropping it onto the reference Warehouse app.
 
@@ -84,15 +84,15 @@ sha256sum docs/assets/user-reports/2026-10-28/*-menu-overlap.png
 
 ## WC-004. Uninstall confirmation should follow Warehouse's clearer design
 
-The supplied reference is clearer than the current generic confirmation. Warehouse names the app, explains removal in plain language, puts the Keep/Trash app-data choice inside the dialog, and labels the final action Uninstall. Warehouse COSMIC instead shows a raw Flatpak command, a separate "Keep app data" summary and a generic Continue button.
+The supplied reference is clearer than the current generic confirmation. Warehouse names the app, explains removal in plain language, puts the Keep/Trash app-data choice inside the dialog, and labels the final action Uninstall. Stockroom instead shows a raw Flatpak command, a separate "Keep app data" summary and a generic Continue button.
 
 Reference Warehouse:
 
 ![Reference Warehouse uninstall confirmation](assets/user-reports/2026-10-28/uninstall-warehouse-reference.png)
 
-Current Warehouse COSMIC:
+Current Stockroom:
 
-![Current Warehouse COSMIC uninstall confirmation](assets/user-reports/2026-10-28/uninstall-cosmic-current.png)
+![Current Stockroom uninstall confirmation](assets/user-reports/2026-10-28/uninstall-cosmic-current.png)
 
 Suggested direction from the reference, for a future design pass:
 
@@ -123,9 +123,9 @@ Reference Warehouse:
 
 ![Reference Warehouse Install Packages layout](assets/user-reports/2026-10-28/install-page-warehouse-reference.png)
 
-Current Warehouse COSMIC:
+Current Stockroom:
 
-![Current Warehouse COSMIC Install Packages layout](assets/user-reports/2026-10-28/install-page-cosmic-current.png)
+![Current Stockroom Install Packages layout](assets/user-reports/2026-10-28/install-page-cosmic-current.png)
 
 Suggested direction from the reference, for a future design pass:
 
@@ -162,9 +162,9 @@ Reference Warehouse creation dialog:
 
 ![Reference Warehouse snapshot app-selection dialog](assets/user-reports/2026-10-28/snapshots-create-warehouse-reference.png)
 
-Current Warehouse COSMIC empty state:
+Current Stockroom empty state:
 
-![Current Warehouse COSMIC Snapshots empty state](assets/user-reports/2026-10-28/snapshots-empty-cosmic-current.png)
+![Current Stockroom Snapshots empty state](assets/user-reports/2026-10-28/snapshots-empty-cosmic-current.png)
 
 The current page puts search/selection controls, a repeated Snapshots heading and Open Library/Import/New Snapshot actions across the top. Its empty-state message sits higher in the content area, separated from the New Snapshot action. Source inspection also shows that its current creation dialog asks for application IDs or comma-separated IDs and a snapshot name; no screenshot of that current dialog was supplied here.
 

@@ -7,8 +7,8 @@ use std::{
     sync::{Arc, Mutex},
     time::Duration,
 };
+use stockroom::ui_protocol::{self, Envelope};
 use tokio::sync::{mpsc, oneshot};
-use warehouse_cosmic::ui_protocol::{self, Envelope};
 
 #[derive(Debug, Clone)]
 pub struct Pending {
@@ -27,7 +27,7 @@ impl Pending {
 struct Bridge {
     requests: mpsc::Sender<Pending>,
 }
-#[zbus::interface(name = "dev.nilltadios.WarehouseCosmic.UI")]
+#[zbus::interface(name = "dev.nilltadios.Stockroom.UI")]
 impl Bridge {
     async fn execute(&self, input: &str) -> String {
         let envelope = match serde_json::from_str::<Envelope>(input) {

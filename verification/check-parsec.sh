@@ -6,7 +6,7 @@ output="$PWD/verification/parsec-compatibility"
 mkdir -p "$output"
 base=https://nilltadios.github.io/com.parsecgaming.parsec
 repo=/home/nilllinux22/Documents/parsec-flatpak-autobuild
-cli="$PWD/target/debug/warehouse-cosmic-cli"
+cli="$PWD/target/debug/stockroom-cli"
 date --iso-8601=seconds > "$output/checked-at.txt"
 git -C "$repo" rev-parse HEAD > "$output/source-commit.txt"
 git -C "$repo" status --short > "$output/source-status-before.txt"

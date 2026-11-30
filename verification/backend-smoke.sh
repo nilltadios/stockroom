@@ -53,5 +53,5 @@ flatpak build-update-repo --no-update-appstream --gpg-sign="$fixture_key" --titl
   printf '\n'
 } > "$fixture/test.flatpakref"
 flatpak build-bundle "$fixture/repo" "$fixture/test.flatpak" org.example.WarehouseFixture stable
-env HOME="$fixture/home" XDG_DATA_HOME="$fixture/data" XDG_CONFIG_HOME="$fixture/config" XDG_CACHE_HOME="$fixture/cache" "$project/target/debug/warehouse-cosmic" --smoke "$fixture"
+env HOME="$fixture/home" XDG_DATA_HOME="$fixture/data" XDG_CONFIG_HOME="$fixture/config" XDG_CACHE_HOME="$fixture/cache" "$project/target/debug/stockroom" --smoke "$fixture"
 printf 'Fixture and operation reports: %s\n' "$fixture"

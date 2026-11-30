@@ -7,22 +7,22 @@ The Rust toolchain version is pinned in `rust-toolchain.toml`, and every crate a
 ## Run and build
 
 ```sh
-cargo run --locked --bin warehouse-cosmic
+cargo run --locked --bin stockroom
 ```
 
 The default build uses native Wayland (with X11 fallback) and wgpu. A software-rendered GUI build:
 
 ```sh
-cargo build --locked --no-default-features --features gui --bin warehouse-cosmic
+cargo build --locked --no-default-features --features gui --bin stockroom
 ```
 
 A CLI-only build without libcosmic or a renderer:
 
 ```sh
-cargo build --locked --no-default-features --bin warehouse-cosmic-cli
+cargo build --locked --no-default-features --bin stockroom-cli
 ```
 
-Optional desktop test helpers for real pointer input, window activation and placement are never part of the app. On COSMIC, build `cargo build --features cosmic-tools --bin warehouse-cosmic-cosmic` (see [GUI CLI](ui-cli.md#if-youre-on-cosmic)); on KDE Plasma, `cargo build --features kde-tools --bin warehouse-cosmic-kde` (see [GUI CLI](ui-cli.md#if-youre-on-kde-plasma)).
+Optional desktop test helpers for real pointer input, window activation and placement are never part of the app. On COSMIC, build `cargo build --features cosmic-tools --bin stockroom-cosmic` (see [GUI CLI](ui-cli.md#if-youre-on-cosmic)); on KDE Plasma, `cargo build --features kde-tools --bin stockroom-kde` (see [GUI CLI](ui-cli.md#if-youre-on-kde-plasma)).
 
 For the Flatpak, see [Flatpak distribution](flatpak.md): `flatpak/build.sh --dev` for quick local builds, `flatpak/build.sh` for a release bundle.
 
@@ -32,7 +32,7 @@ For the Flatpak, see [Flatpak distribution](flatpak.md): `flatpak/build.sh --dev
 
 ## Where data lives
 
-Snapshots and operation reports are under `$XDG_DATA_HOME/warehouse-cosmic/` (for the Flatpak, `~/.var/app/dev.nilltadios.WarehouseCosmic/data/warehouse-cosmic/`). Operations are serialized across GUI and CLI with a file lock, and each one writes a report with its commands, errors and output. The official Warehouse snapshot library is listed read-only; import a copy to rename or trash it here.
+Snapshots and operation reports are under `$XDG_DATA_HOME/stockroom/` (for the Flatpak, `~/.var/app/dev.nilltadios.Stockroom/data/stockroom/`). Operations are serialized across GUI and CLI with a file lock, and each one writes a report with its commands, errors and output. The official Warehouse snapshot library is listed read-only; import a copy to rename or trash it here.
 
 ## Tests
 

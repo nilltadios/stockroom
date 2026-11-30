@@ -1,6 +1,6 @@
 # Flatpak distribution
 
-Warehouse COSMIC ships as `dev.nilltadios.WarehouseCosmic`, branch `stable`, initially for x86_64. The runtime is `org.freedesktop.Platform//26.08`. The SDK is `org.freedesktop.Sdk//26.08`. Rust 1.99.1 is a build tool and is removed before export. libcosmic, wgpu and the application code are compiled into the binaries; there is no separate COSMIC runtime to install.
+Stockroom ships as `dev.nilltadios.Stockroom`, branch `stable`, initially for x86_64. The runtime is `org.freedesktop.Platform//26.08`. The SDK is `org.freedesktop.Sdk//26.08`. Rust 1.99.1 is a build tool and is removed before export. libcosmic, wgpu and the application code are compiled into the binaries; there is no separate COSMIC runtime to install.
 
 ## Build and install locally
 
@@ -15,8 +15,8 @@ The host needs `flatpak-builder`, `uv`, Cargo and Rust 1.99.1. The prepare scrip
 
 ```sh
 flatpak/build.sh
-flatpak install --user flatpak/out/dev.nilltadios.WarehouseCosmic.flatpak
-flatpak run dev.nilltadios.WarehouseCosmic
+flatpak install --user flatpak/out/dev.nilltadios.Stockroom.flatpak
+flatpak run dev.nilltadios.Stockroom
 ```
 
 For this workstation, `flatpak/install.sh` previews installing the local bundle and switching the existing GUI/CLI launch commands to Flatpak. `flatpak/install.sh --apply` performs that plan, backs up native executables and their desktop entry with timestamps, and refreshes the launcher. It preserves app data. To undo, uninstall the Flatpak without `--delete-data`, remove the two launch wrappers, and restore the printed `.native-backup-*` files.
@@ -57,20 +57,20 @@ Site outputs:
 | Path | Purpose |
 |---|---|
 | `repo/` | Signed OSTree repository |
-| `warehouse-cosmic.flatpakrepo` | Add the `warehouse-cosmic` remote |
-| `dev.nilltadios.WarehouseCosmic.flatpakref` | Add the remote and install the app |
+| `stockroom.flatpakrepo` | Add the `stockroom` remote |
+| `dev.nilltadios.Stockroom.flatpakref` | Add the remote and install the app |
 | `state.json` | Source commit, archive hash, version, runtime, compiler and published commit |
 | `index.html` | Install instructions |
 
-The published site is **https://nilltadios.github.io/warehouse-cosmic/** (repository `nilltadios/warehouse-cosmic`). Open its `.flatpakref` in COSMIC Store, Discover or GNOME Software; it supplies Flathub as `RuntimeRepo` so missing Freedesktop runtimes can be installed. In a terminal:
+The published site is **https://nilltadios.github.io/stockroom/** (repository `nilltadios/stockroom`). Open its `.flatpakref` in COSMIC Store, Discover or GNOME Software; it supplies Flathub as `RuntimeRepo` so missing Freedesktop runtimes can be installed. In a terminal:
 
 ```sh
-flatpak remote-add --user --if-not-exists warehouse-cosmic https://nilltadios.github.io/warehouse-cosmic/warehouse-cosmic.flatpakrepo
-flatpak install --user warehouse-cosmic dev.nilltadios.WarehouseCosmic
-flatpak update --user dev.nilltadios.WarehouseCosmic
+flatpak remote-add --user --if-not-exists stockroom https://nilltadios.github.io/stockroom/stockroom.flatpakrepo
+flatpak install --user stockroom dev.nilltadios.Stockroom
+flatpak update --user dev.nilltadios.Stockroom
 ```
 
-To move a copy installed from a downloaded bundle onto the remote, keeping its data, run `flatpak install --user --reinstall warehouse-cosmic dev.nilltadios.WarehouseCosmic`. The signing key fingerprint is `E3CD 796A EED6 8D6D 4747  362A 4174 B10F A66F C268`; the README shows how to compare it with the key the site serves. Forks set their own `PAGES_BASE_URL` and key.
+To move a copy installed from a downloaded bundle onto the remote, keeping its data, run `flatpak install --user --reinstall stockroom dev.nilltadios.Stockroom`. The signing key fingerprint is `E3CD 796A EED6 8D6D 4747  362A 4174 B10F A66F C268`; the README shows how to compare it with the key the site serves. Forks set their own `PAGES_BASE_URL` and key.
 
 Commits marked `[skip ci]` are not built, so the published `source_commit` in `state.json` can lag behind `main`. Use `[skip ci]` only for changes that do not affect the shipped app; dependency updates should be built and published.
 
@@ -91,22 +91,22 @@ The app needs access to `org.freedesktop.Flatpak` and the home directory, includ
 | `~/.local/share/flatpak:ro`, `/var/lib/flatpak:ro` | Read user and system installations and exported app icons |
 | `--filesystem=host-etc:ro` | Read `/etc/flatpak/installations.d` to discover configured named installations |
 | `xdg-config/cosmic:ro`, `com.system76.CosmicSettingsDaemon` | Follow the COSMIC theme without writing desktop settings |
-| `--own-name=dev.nilltadios.WarehouseCosmic.UI.*` | The live GUI control API used by `warehouse-cosmic-cli ui` |
+| `--own-name=dev.nilltadios.Stockroom.UI.*` | The live GUI control API used by `stockroom-cli ui` |
 | `--socket=wayland`, `--socket=fallback-x11`, `--device=dri`, `--share=ipc` | Native Wayland window (with X11 fallback) and GPU rendering |
 
 Shared COSMIC themes at `~/.config/cosmic` are explicitly read-only through `--filesystem=xdg-config/cosmic:ro`. This narrower grant overrides the broad home permission for that directory and also exposes it under the app's sandbox config path. Warehouse's own preferences remain in a separate writable directory. Theme choices affect this app rather than rewriting desktop theme files.
 
 Trash operations use the host's `gio trash` through the same host bridge. This uses the desktop's Trash instead of a private Trash under the Flatpak's XDG data directory. The host therefore needs the `gio` command as well as Flatpak. A missing helper, permission denial, or folder still present after the operation is reported as an error. There is no permanent-delete fallback. The native development build uses the Rust Trash implementation directly.
 
-The Flatpak's own snapshots and reports normally live in `~/.var/app/dev.nilltadios.WarehouseCosmic/data/warehouse-cosmic/`. A previous native install's library stays at `~/.local/share/warehouse-cosmic/`; import its snapshot archives to use them in the Flatpak. Existing official Warehouse snapshots are also listed read-only.
+The Flatpak's own snapshots and reports normally live in `~/.var/app/dev.nilltadios.Stockroom/data/stockroom/`. A previous native install's library stays at `~/.local/share/stockroom/`; import its snapshot archives to use them in the Flatpak. Existing official Warehouse snapshots are also listed read-only.
 
-The Settings gear opens a native side panel. Its Appearance section saves the Theme choice in `~/.var/app/dev.nilltadios.WarehouseCosmic/config/warehouse-cosmic/preferences.json`. Window size and mode are saved in `window-state.json` in the same folder. Changes are written atomically, and the previous file is retained with a timestamped `.bak-*` suffix. The theme preference is loaded before the window opens. Settings contains application preferences; About contains version and license information. Filters, sort orders and the last page are saved on a normal close in `view-state.json` beside it; capture instances never write it.
+The Settings gear opens a native side panel. Its Appearance section saves the Theme choice in `~/.var/app/dev.nilltadios.Stockroom/config/stockroom/preferences.json`. Window size and mode are saved in `window-state.json` in the same folder. Changes are written atomically, and the previous file is retained with a timestamped `.bak-*` suffix. The theme preference is loaded before the window opens. Settings contains application preferences; About contains version and license information. Filters, sort orders and the last page are saved on a normal close in `view-state.json` beside it; capture instances never write it.
 
 The packaged standalone CLI starts no GUI or server:
 
 ```sh
-flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic commands --json
-flatpak run --command=warehouse-cosmic-cli dev.nilltadios.WarehouseCosmic run --script /absolute/path/audit.json
+flatpak run --command=stockroom-cli dev.nilltadios.Stockroom commands --json
+flatpak run --command=stockroom-cli dev.nilltadios.Stockroom run --script /absolute/path/audit.json
 ```
 
 Agent commands retain their dry-run default, explicit `--apply`, structured errors, and path-root options. GUI and CLI copies inside the same package share their operation lock. A concurrently installed native copy has a separate data/lock directory; avoid managing the same installation simultaneously through both distributions.
@@ -114,8 +114,8 @@ Agent commands retain their dry-run default, explicit `--apply`, structured erro
 ## Remove or switch back
 
 ```sh
-flatpak uninstall --user dev.nilltadios.WarehouseCosmic
-flatpak remote-delete --user warehouse-cosmic
+flatpak uninstall --user dev.nilltadios.Stockroom
+flatpak remote-delete --user stockroom
 ```
 
 Leave out `--delete-data` to retain snapshots and reports. The native binaries can remain installed independently. Public signing-key and GitHub repository setup are separate from the local build and test result.

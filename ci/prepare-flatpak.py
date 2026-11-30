@@ -26,7 +26,7 @@ import tomllib
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-APP = "dev.nilltadios.WarehouseCosmic"
+APP = "dev.nilltadios.Stockroom"
 
 
 def digest(path):
@@ -70,7 +70,7 @@ def main():
     assert checksum.split()[0] == rust_source["sha256"], "Official Rust archive checksum differs"
     lock_sha = digest(ROOT / "Cargo.lock")
     vendored = cache / f"vendor-{lock_sha[:16]}.tar.gz"
-    with tempfile.TemporaryDirectory(prefix="warehouse-inputs-", dir=output) as work:
+    with tempfile.TemporaryDirectory(prefix="stockroom-inputs-", dir=output) as work:
         stage = pathlib.Path(work)
         if not vendored.is_file():
             vendor_stage = stage / "vendor-stage"
@@ -91,10 +91,10 @@ def main():
                 shutil.copytree(source, app_stage / name)
             else:
                 shutil.copy2(source, app_stage / name)
-        archive = output / "warehouse-cosmic-source.tar.gz"
+        archive = output / "stockroom-source.tar.gz"
         write_archive(archive, app_stage)
     # Keep the inputs directory self-contained (CI uploads it as one artifact).
-    vendor_archive = output / "warehouse-cosmic-vendor.tar.gz"
+    vendor_archive = output / "stockroom-vendor.tar.gz"
     try:
         vendor_archive.hardlink_to(vendored)
     except OSError:

@@ -1,6 +1,6 @@
 use std::{fs, process::Command};
 fn cli() -> Command {
-    let mut c = Command::new(env!("CARGO_BIN_EXE_warehouse-cosmic-cli"));
+    let mut c = Command::new(env!("CARGO_BIN_EXE_stockroom-cli"));
     c.env_remove("WAYLAND_DISPLAY").env_remove("DISPLAY");
     c
 }
@@ -10,7 +10,7 @@ fn discovery_works_without_a_display() {
     assert!(output.status.success());
     assert!(output.stderr.is_empty());
     let value: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(value["schema"], "warehouse-cosmic-commands/1");
+    assert_eq!(value["schema"], "stockroom-commands/1");
     assert!(
         value["commands"]
             .as_array()

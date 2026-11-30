@@ -8,10 +8,10 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 COMMIT = "f1a282a0822aed1f0083dd2ab2e6c65bd5b401eb"
 URL = "https://github.com/pop-os/cosmic-icons.git"
-dest = ROOT / "resources/icons/WarehouseCosmic"
+dest = ROOT / "resources/icons/Stockroom"
 if dest.exists():
     raise SystemExit("Refusing to overwrite existing theme. Move it aside before regenerating.")
-with tempfile.TemporaryDirectory(prefix="warehouse-icons-") as work:
+with tempfile.TemporaryDirectory(prefix="stockroom-icons-") as work:
     source = pathlib.Path(work) / "source"
     subprocess.run(["git", "clone", "--quiet", URL, str(source)], check=True)
     subprocess.run(["git", "-C", str(source), "checkout", "--quiet", COMMIT], check=True)
@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix="warehouse-icons-") as work:
             shutil.copy2(svg.resolve(), target)
     shutil.copy2(source / "LICENSE", dest / "LICENSE")
     directories = sorted(str(p.relative_to(dest)) for p in (dest / "scalable").iterdir() if p.is_dir())
-    index = "[Icon Theme]\nName=Warehouse COSMIC\nComment=COSMIC fallback icons for Warehouse COSMIC\nInherits=breeze,Adwaita,hicolor\nDirectories=" + ",".join(directories) + "\n"
+    index = "[Icon Theme]\nName=Stockroom\nComment=Fallback symbolic icons for Stockroom\nInherits=breeze,Adwaita,hicolor\nDirectories=" + ",".join(directories) + "\n"
     for directory in directories:
         index += f"\n[{directory}]\nSize=16\nMinSize=8\nMaxSize=512\nType=Scalable\nContext={directory.split('/')[-1].title()}\n"
     (dest / "index.theme").write_text(index)

@@ -104,7 +104,7 @@ impl Paths {
         let data = std::env::var_os("XDG_DATA_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|| home.join(".local/share"))
-            .join("warehouse-cosmic");
+            .join("stockroom");
         let share = crate::overrides::user_share(&home, crate::host::sandboxed());
         Ok(Self { home, data, share })
     }
@@ -910,7 +910,7 @@ impl Operation {
             }
             Self::RenameSnapshot(s, name) => format!("{}\nNew name: {name}", s.path.display()),
             Self::ImportSnapshot { id, path, .. } => format!(
-                "{id}\n{}\nImport into Warehouse COSMIC's snapshot library.",
+                "{id}\n{}\nImport into Stockroom's snapshot library.",
                 path.display()
             ),
             Self::RemoteEnabled(_, false) => {

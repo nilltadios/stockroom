@@ -13,7 +13,7 @@ out = root / "verification/flatpak-packaging/actionlint"
 out.mkdir(parents=True, exist_ok=True)
 url = "https://api.github.com/repos/rhysd/actionlint/releases/latest"
 def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "warehouse-cosmic-verification"})
+    request = urllib.request.Request(url, headers={"User-Agent": "stockroom-verification"})
     with urllib.request.urlopen(request, timeout=60) as response:
         return response.read()
 release_raw = fetch(url)

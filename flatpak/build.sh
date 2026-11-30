@@ -11,7 +11,7 @@
 #          --install also installs the result into the user installation.
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
-app=dev.nilltadios.WarehouseCosmic
+app=dev.nilltadios.Stockroom
 dev=0
 install=0
 positional=()
@@ -73,7 +73,7 @@ if [[ -n "${FLATPAK_SIGNING_KEY:-}" ]]; then sign=("--gpg-sign=$FLATPAK_SIGNING_
 "${builder[@]}" --user --ccache --jobs="$jobs" --disable-rofiles-fuse --force-clean --default-branch=stable \
   --state-dir="$output/builder-state" --repo="$output/repo" "${sign[@]}" \
   "$output/build" "$inputs/$app.json"
-flatpak build-update-repo --generate-static-deltas --title='Warehouse COSMIC' "${sign[@]}" "$output/repo"
+flatpak build-update-repo --generate-static-deltas --title='Stockroom' "${sign[@]}" "$output/repo"
 flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
   "$output/repo" "$output/$app.flatpak" "$app" stable
 printf 'Built %s\nNothing was installed.\n' "$output/$app.flatpak"

@@ -1,9 +1,9 @@
 {
-  "app-id": "dev.nilltadios.WarehouseCosmic",
+  "app-id": "dev.nilltadios.Stockroom",
   "runtime": "org.freedesktop.Platform",
   "runtime-version": "26.08",
   "sdk": "org.freedesktop.Sdk",
-  "command": "warehouse-cosmic",
+  "command": "stockroom",
   "finish-args": [
     "--share=ipc",
     "--socket=wayland",
@@ -11,7 +11,7 @@
     "--device=dri",
     "--talk-name=org.freedesktop.Flatpak",
     "--talk-name=com.system76.CosmicSettingsDaemon",
-    "--own-name=dev.nilltadios.WarehouseCosmic.UI.*",
+    "--own-name=dev.nilltadios.Stockroom.UI.*",
     "--filesystem=home",
     "--filesystem=~/.var/app",
     "--filesystem=~/.local/share/flatpak:ro",
@@ -37,25 +37,25 @@
       ]
     },
     {
-      "name": "warehouse-cosmic",
+      "name": "stockroom",
       "buildsystem": "simple",
       "build-options": {
         "prepend-path": "/app/lib/rust/bin",
-        "env": {"CARGO_HOME": "/run/build/warehouse-cosmic/cargo", "CARGO_INCREMENTAL": "0", "CARGO_TARGET_DIR": "/run/ccache/warehouse-target"}
+        "env": {"CARGO_HOME": "/run/build/stockroom/cargo", "CARGO_INCREMENTAL": "0", "CARGO_TARGET_DIR": "/run/ccache/stockroom-target"}
       },
       "build-commands": [
         "rustc --version && cargo --version",
         "touch Cargo.toml Cargo.lock llms.txt && find src resources docs -type f -exec touch {} +",
         "cargo build --offline --frozen --release --bins -j ${FLATPAK_BUILDER_N_JOBS:-4}",
-        "install -Dm755 /run/ccache/warehouse-target/release/warehouse-cosmic /app/bin/warehouse-cosmic",
-        "install -Dm755 /run/ccache/warehouse-target/release/warehouse-cosmic-cli /app/bin/warehouse-cosmic-cli",
-        "install -Dm644 resources/dev.nilltadios.WarehouseCosmic.desktop /app/share/applications/dev.nilltadios.WarehouseCosmic.desktop",
-        "install -Dm644 resources/dev.nilltadios.WarehouseCosmic.svg /app/share/icons/hicolor/scalable/apps/dev.nilltadios.WarehouseCosmic.svg",
-        "cp -r resources/icons/WarehouseCosmic /app/share/icons/",
-        "install -Dm644 resources/dev.nilltadios.WarehouseCosmic.metainfo.xml /app/share/metainfo/dev.nilltadios.WarehouseCosmic.metainfo.xml",
-        "install -d /app/share/warehouse-cosmic && cp -r docs examples schemas llms.txt LICENSE NOTICE /app/share/warehouse-cosmic/"
+        "install -Dm755 /run/ccache/stockroom-target/release/stockroom /app/bin/stockroom",
+        "install -Dm755 /run/ccache/stockroom-target/release/stockroom-cli /app/bin/stockroom-cli",
+        "install -Dm644 resources/dev.nilltadios.Stockroom.desktop /app/share/applications/dev.nilltadios.Stockroom.desktop",
+        "install -Dm644 resources/dev.nilltadios.Stockroom.svg /app/share/icons/hicolor/scalable/apps/dev.nilltadios.Stockroom.svg",
+        "cp -r resources/icons/Stockroom /app/share/icons/",
+        "install -Dm644 resources/dev.nilltadios.Stockroom.metainfo.xml /app/share/metainfo/dev.nilltadios.Stockroom.metainfo.xml",
+        "install -d /app/share/stockroom && cp -r docs examples schemas llms.txt LICENSE NOTICE /app/share/stockroom/"
       ],
-      "sources": [{"type": "archive", "path": "warehouse-cosmic-source.tar.gz", "strip-components": 0}]
+      "sources": [{"type": "archive", "path": "stockroom-source.tar.gz", "strip-components": 0}]
     }
   ]
 }
