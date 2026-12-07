@@ -26,7 +26,7 @@ uv run verification/check-gui-parity-flatpak.py
 verification/capture-ui.sh DP-1
 ```
 
-The package uses Freedesktop Platform/SDK 26.08 and a checksummed Rust 1.99.1 build toolchain. Build tools are removed before export. The Flatpak is compiled inside the SDK with vendored, locked dependencies and no network access during Cargo compilation.
+The package uses Freedesktop Platform/SDK 26.08 and a checksummed Rust 1.100.1 build toolchain. Build tools are removed before export. The Flatpak is compiled inside the SDK with vendored, locked dependencies and no network access during Cargo compilation.
 
 `verify-flatpak.py` installs into a private Flatpak directory and reuses the existing user runtime directory as its read-only system runtime source. It checks CLI discovery, actual host package queries, update plans, a deliberately denied host permission, disposable app-data/snapshot Trash operations, and GUI captures. Its app-data fixture has a unique ID and marker. Applied operations never target existing app data. Signing keys belong only to the verification fixture.
 

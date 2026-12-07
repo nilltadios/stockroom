@@ -1,6 +1,6 @@
 # Stockroom
 
-The distributed application is the Flatpak `dev.nilltadios.Stockroom`, on Freedesktop Platform 26.08. Rust 1.99.1 is a build tool. Cargo.lock pins all source versions, including libcosmic.
+The distributed application is the Flatpak `dev.nilltadios.Stockroom`, on Freedesktop Platform 26.08. Rust 1.100.1 is a build tool. Cargo.lock pins all source versions, including libcosmic.
 
 ## Launch and inspect
 

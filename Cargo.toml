@@ -2,7 +2,7 @@
 name = "stockroom"
 version = "0.4.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 license = "GPL-3.0-or-later"
 description = "Flatpak toolbox and automation CLI built with libcosmic for the COSMIC™ desktop"
 default-run = "stockroom"

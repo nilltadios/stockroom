@@ -1,6 +1,6 @@
 # Flatpak distribution
 
-Stockroom ships as `dev.nilltadios.Stockroom`, branch `stable`, initially for x86_64. The runtime is `org.freedesktop.Platform//26.08`. The SDK is `org.freedesktop.Sdk//26.08`. Rust 1.99.1 is a build tool and is removed before export. libcosmic, wgpu and the application code are compiled into the binaries; there is no separate COSMIC runtime to install.
+Stockroom ships as `dev.nilltadios.Stockroom`, branch `stable`, initially for x86_64. The runtime is `org.freedesktop.Platform//26.08`. The SDK is `org.freedesktop.Sdk//26.08`. Rust 1.100.1 is a build tool and is removed before export. libcosmic, wgpu and the application code are compiled into the binaries; there is no separate COSMIC runtime to install.
 
 ## Build and install locally
 
@@ -11,7 +11,7 @@ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/fl
 flatpak install --user flathub org.freedesktop.Platform//26.08 org.freedesktop.Sdk//26.08
 ```
 
-The host needs `flatpak-builder`, `uv`, Cargo and Rust 1.99.1. The prepare script fetches Cargo.lock sources, vendors their exact versions, saves the official Rust checksum, and creates a source archive with its SHA-256. The build then runs offline inside the SDK; it does not package a host-built binary.
+The host needs `flatpak-builder`, `uv`, Cargo and Rust 1.100.1. The prepare script fetches Cargo.lock sources, vendors their exact versions, saves the official Rust checksum, and creates a source archive with its SHA-256. The build then runs offline inside the SDK; it does not package a host-built binary.
 
 ```sh
 flatpak/build.sh
