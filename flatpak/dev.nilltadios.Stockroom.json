@@ -46,7 +46,9 @@
       "build-commands": [
         "rustc --version && cargo --version",
         "touch Cargo.toml Cargo.lock llms.txt && find src resources docs -type f -exec touch {} +",
+        "if [ \"$(cat /run/ccache/stockroom-target/.cargo-lock.sha256 2>/dev/null || true)\" != \"$(sha256sum Cargo.lock | awk '{print $1}')\" ]; then find vendor -type f -exec touch {} +; fi",
         "cargo build --offline --frozen --release --bins -j ${FLATPAK_BUILDER_N_JOBS:-4}",
+        "sha256sum Cargo.lock | awk '{print $1}' > /run/ccache/stockroom-target/.cargo-lock.sha256",
         "install -Dm755 /run/ccache/stockroom-target/release/stockroom /app/bin/stockroom",
         "install -Dm755 /run/ccache/stockroom-target/release/stockroom-cli /app/bin/stockroom-cli",
         "install -Dm644 resources/dev.nilltadios.Stockroom.desktop /app/share/applications/dev.nilltadios.Stockroom.desktop",
