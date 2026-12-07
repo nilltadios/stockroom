@@ -1,502 +1,13 @@
 {
-  "$defs": {
-    "CreateSnapshot": {
-      "additionalProperties": false,
-      "properties": {
-        "ids": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "name": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "ids",
-        "name"
-      ],
-      "type": "object"
-    },
-    "DataList": {
-      "additionalProperties": false,
-      "properties": {
-        "search": {
-          "default": "",
-          "type": "string"
-        },
-        "state": {
-          "$ref": "#/$defs/DataState",
-          "default": "all"
-        }
-      },
-      "type": "object"
-    },
-    "DataState": {
-      "enum": [
-        "all",
-        "active",
-        "leftover"
-      ],
-      "type": "string"
-    },
-    "Empty": {
-      "additionalProperties": false,
-      "type": "object"
-    },
-    "ExportSnapshot": {
-      "additionalProperties": false,
-      "properties": {
-        "destination": {
-          "type": "string"
-        },
-        "path": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "path",
-        "destination"
-      ],
-      "type": "object"
-    },
-    "Ids": {
-      "additionalProperties": false,
-      "properties": {
-        "ids": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "ids"
-      ],
-      "type": "object"
-    },
-    "ImportSnapshot": {
-      "additionalProperties": false,
-      "properties": {
-        "file": {
-          "type": "string"
-        },
-        "id": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "file",
-        "name"
-      ],
-      "type": "object"
-    },
-    "Install": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "refs": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "remote": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "remote",
-        "refs"
-      ],
-      "type": "object"
-    },
-    "InstallFiles": {
-      "additionalProperties": false,
-      "properties": {
-        "files": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "files"
-      ],
-      "type": "object"
-    },
-    "Kind": {
-      "enum": [
-        "all",
-        "applications",
-        "runtimes"
-      ],
-      "type": "string"
-    },
-    "List": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "default": null,
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "kind": {
-          "$ref": "#/$defs/Kind",
-          "default": "all"
-        },
-        "search": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "type": "object"
-    },
-    "OverrideKeep": {
-      "additionalProperties": false,
-      "properties": {
-        "keep": {
-          "description": "true stops warnings while each file stays unchanged; false warns again.",
-          "type": "boolean"
-        },
-        "paths": {
-          "description": "Paths exactly as override.list returns them.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "paths",
-        "keep"
-      ],
-      "type": "object"
-    },
-    "OverrideList": {
-      "additionalProperties": false,
-      "properties": {
-        "ids": {
-          "default": [],
-          "description": "Only these application IDs. Empty lists every app.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "include_kept": {
-          "default": true,
-          "description": "Also list files the user chose to keep.",
-          "type": "boolean"
-        },
-        "state": {
-          "$ref": "#/$defs/OverrideState",
-          "default": "all"
-        }
-      },
-      "type": "object"
-    },
-    "OverridePaths": {
-      "additionalProperties": false,
-      "properties": {
-        "paths": {
-          "description": "Paths exactly as override.list returns them.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "paths"
-      ],
-      "type": "object"
-    },
-    "OverrideState": {
-      "oneOf": [
-        {
-          "enum": [
-            "all"
-          ],
-          "type": "string"
-        },
-        {
-          "const": "broken",
-          "description": "Launchers that fail or start something other than the app's Flatpak.",
-          "type": "string"
-        },
-        {
-          "const": "shadowing",
-          "description": "Working launchers and icons that replace the app's own.",
-          "type": "string"
-        }
-      ]
-    },
-    "PackageRefs": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "references": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "installation",
-        "references"
-      ],
-      "type": "object"
-    },
-    "Reinstall": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "reference": {
-          "type": "string"
-        },
-        "remote": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "reference",
-        "remote"
-      ],
-      "type": "object"
-    },
-    "RemoteAdd": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "location": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "name",
-        "location"
-      ],
-      "type": "object"
-    },
-    "RemoteSearch": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "search": {
-          "default": "",
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "name"
-      ],
-      "type": "object"
-    },
-    "RemoteTarget": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "name"
-      ],
-      "type": "object"
-    },
-    "RemoteToggle": {
-      "additionalProperties": false,
-      "properties": {
-        "enabled": {
-          "type": "boolean"
-        },
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "name",
-        "enabled"
-      ],
-      "type": "object"
-    },
-    "RenameSnapshot": {
-      "additionalProperties": false,
-      "properties": {
-        "name": {
-          "type": "string"
-        },
-        "path": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "path",
-        "name"
-      ],
-      "type": "object"
-    },
-    "SnapshotPaths": {
-      "additionalProperties": false,
-      "properties": {
-        "paths": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "paths"
-      ],
-      "type": "object"
-    },
-    "Target": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "reference": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "reference"
-      ],
-      "type": "object"
-    },
-    "Toggle": {
-      "additionalProperties": false,
-      "properties": {
-        "enabled": {
-          "type": "boolean"
-        },
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "reference": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "reference",
-        "enabled"
-      ],
-      "type": "object"
-    },
-    "Uninstall": {
-      "additionalProperties": false,
-      "properties": {
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "references": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "trash_data": {
-          "default": false,
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "installation",
-        "references"
-      ],
-      "type": "object"
-    },
-    "Version": {
-      "additionalProperties": false,
-      "properties": {
-        "block_updates": {
-          "default": false,
-          "type": "boolean"
-        },
-        "commit": {
-          "type": "string"
-        },
-        "installation": {
-          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-          "type": "string"
-        },
-        "reference": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "installation",
-        "reference",
-        "commit"
-      ],
-      "type": "object"
-    }
-  },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Request",
   "oneOf": [
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.update-check",
-          "type": "string"
+          "type": "string",
+          "const": "package.update-check"
         },
         "params": {
           "$ref": "#/$defs/Target"
@@ -506,14 +17,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.update",
-          "type": "string"
+          "type": "string",
+          "const": "package.update"
         },
         "params": {
           "$ref": "#/$defs/PackageRefs"
@@ -523,14 +34,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.reinstall",
-          "type": "string"
+          "type": "string",
+          "const": "package.reinstall"
         },
         "params": {
           "$ref": "#/$defs/Reinstall"
@@ -540,14 +51,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "inventory.list",
-          "type": "string"
+          "type": "string",
+          "const": "inventory.list"
         },
         "params": {
           "$ref": "#/$defs/Empty"
@@ -557,14 +68,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.list",
-          "type": "string"
+          "type": "string",
+          "const": "package.list"
         },
         "params": {
           "$ref": "#/$defs/List"
@@ -574,14 +85,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.info",
-          "type": "string"
+          "type": "string",
+          "const": "package.info"
         },
         "params": {
           "$ref": "#/$defs/Target"
@@ -591,14 +102,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.history",
-          "type": "string"
+          "type": "string",
+          "const": "package.history"
         },
         "params": {
           "$ref": "#/$defs/Target"
@@ -608,14 +119,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.uninstall",
-          "type": "string"
+          "type": "string",
+          "const": "package.uninstall"
         },
         "params": {
           "$ref": "#/$defs/Uninstall"
@@ -625,14 +136,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.mask",
-          "type": "string"
+          "type": "string",
+          "const": "package.mask"
         },
         "params": {
           "$ref": "#/$defs/Toggle"
@@ -642,14 +153,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.pin",
-          "type": "string"
+          "type": "string",
+          "const": "package.pin"
         },
         "params": {
           "$ref": "#/$defs/Toggle"
@@ -659,14 +170,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.version",
-          "type": "string"
+          "type": "string",
+          "const": "package.version"
         },
         "params": {
           "$ref": "#/$defs/Version"
@@ -676,14 +187,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.install",
-          "type": "string"
+          "type": "string",
+          "const": "package.install"
         },
         "params": {
           "$ref": "#/$defs/Install"
@@ -693,14 +204,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "package.install-files",
-          "type": "string"
+          "type": "string",
+          "const": "package.install-files"
         },
         "params": {
           "$ref": "#/$defs/InstallFiles"
@@ -710,14 +221,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "remote.list",
-          "type": "string"
+          "type": "string",
+          "const": "remote.list"
         },
         "params": {
           "$ref": "#/$defs/Empty"
@@ -727,14 +238,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "remote.packages",
-          "type": "string"
+          "type": "string",
+          "const": "remote.packages"
         },
         "params": {
           "$ref": "#/$defs/RemoteSearch"
@@ -744,14 +255,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "remote.add",
-          "type": "string"
+          "type": "string",
+          "const": "remote.add"
         },
         "params": {
           "$ref": "#/$defs/RemoteAdd"
@@ -761,14 +272,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "remote.enable",
-          "type": "string"
+          "type": "string",
+          "const": "remote.enable"
         },
         "params": {
           "$ref": "#/$defs/RemoteToggle"
@@ -778,14 +289,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "remote.remove",
-          "type": "string"
+          "type": "string",
+          "const": "remote.remove"
         },
         "params": {
           "$ref": "#/$defs/RemoteTarget"
@@ -795,14 +306,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "data.list",
-          "type": "string"
+          "type": "string",
+          "const": "data.list"
         },
         "params": {
           "$ref": "#/$defs/DataList"
@@ -812,14 +323,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "data.trash",
-          "type": "string"
+          "type": "string",
+          "const": "data.trash"
         },
         "params": {
           "$ref": "#/$defs/Ids"
@@ -829,14 +340,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "override.list",
-          "type": "string"
+          "type": "string",
+          "const": "override.list"
         },
         "params": {
           "$ref": "#/$defs/OverrideList"
@@ -846,14 +357,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "override.trash",
-          "type": "string"
+          "type": "string",
+          "const": "override.trash"
         },
         "params": {
           "$ref": "#/$defs/OverridePaths"
@@ -863,14 +374,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "override.keep",
-          "type": "string"
+          "type": "string",
+          "const": "override.keep"
         },
         "params": {
           "$ref": "#/$defs/OverrideKeep"
@@ -880,14 +391,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "snapshot.list",
-          "type": "string"
+          "type": "string",
+          "const": "snapshot.list"
         },
         "params": {
           "$ref": "#/$defs/Empty"
@@ -897,14 +408,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "snapshot.create",
-          "type": "string"
+          "type": "string",
+          "const": "snapshot.create"
         },
         "params": {
           "$ref": "#/$defs/CreateSnapshot"
@@ -914,14 +425,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "snapshot.restore",
-          "type": "string"
+          "type": "string",
+          "const": "snapshot.restore"
         },
         "params": {
           "$ref": "#/$defs/SnapshotPaths"
@@ -931,14 +442,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "snapshot.trash",
-          "type": "string"
+          "type": "string",
+          "const": "snapshot.trash"
         },
         "params": {
           "$ref": "#/$defs/SnapshotPaths"
@@ -948,14 +459,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "snapshot.rename",
-          "type": "string"
+          "type": "string",
+          "const": "snapshot.rename"
         },
         "params": {
           "$ref": "#/$defs/RenameSnapshot"
@@ -965,14 +476,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "snapshot.import",
-          "type": "string"
+          "type": "string",
+          "const": "snapshot.import"
         },
         "params": {
           "$ref": "#/$defs/ImportSnapshot"
@@ -982,14 +493,14 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     },
     {
-      "additionalProperties": false,
+      "type": "object",
       "properties": {
         "command": {
-          "const": "snapshot.export",
-          "type": "string"
+          "type": "string",
+          "const": "snapshot.export"
         },
         "params": {
           "$ref": "#/$defs/ExportSnapshot"
@@ -999,8 +510,497 @@
         "command",
         "params"
       ],
-      "type": "object"
+      "additionalProperties": false
     }
   ],
-  "title": "Request"
+  "$defs": {
+    "Target": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "reference"
+      ]
+    },
+    "PackageRefs": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "references"
+      ]
+    },
+    "Reinstall": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "remote": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "reference",
+        "remote"
+      ]
+    },
+    "Empty": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "List": {
+      "type": "object",
+      "properties": {
+        "search": {
+          "type": "string",
+          "default": ""
+        },
+        "installation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "kind": {
+          "$ref": "#/$defs/Kind",
+          "default": "all"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Kind": {
+      "type": "string",
+      "enum": [
+        "all",
+        "applications",
+        "runtimes"
+      ]
+    },
+    "Uninstall": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "trash_data": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "references"
+      ]
+    },
+    "Toggle": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "reference",
+        "enabled"
+      ]
+    },
+    "Version": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "block_updates": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "reference",
+        "commit"
+      ]
+    },
+    "Install": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "remote": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "remote",
+        "refs"
+      ]
+    },
+    "InstallFiles": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "files"
+      ]
+    },
+    "RemoteSearch": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "search": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "name"
+      ]
+    },
+    "RemoteAdd": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "name",
+        "location"
+      ]
+    },
+    "RemoteToggle": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "name",
+        "enabled"
+      ]
+    },
+    "RemoteTarget": {
+      "type": "object",
+      "properties": {
+        "installation": {
+          "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "installation",
+        "name"
+      ]
+    },
+    "DataList": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/DataState",
+          "default": "all"
+        },
+        "search": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "DataState": {
+      "type": "string",
+      "enum": [
+        "all",
+        "active",
+        "leftover"
+      ]
+    },
+    "Ids": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ids"
+      ]
+    },
+    "OverrideList": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/OverrideState",
+          "default": "all"
+        },
+        "ids": {
+          "description": "Only these application IDs. Empty lists every app.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "include_kept": {
+          "description": "Also list files the user chose to keep.",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "OverrideState": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "all"
+          ]
+        },
+        {
+          "description": "Launchers that fail or start something other than the app's Flatpak.",
+          "type": "string",
+          "const": "broken"
+        },
+        {
+          "description": "Working launchers and icons that replace the app's own.",
+          "type": "string",
+          "const": "shadowing"
+        }
+      ]
+    },
+    "OverridePaths": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "description": "Paths exactly as override.list returns them.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "paths"
+      ]
+    },
+    "OverrideKeep": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "description": "Paths exactly as override.list returns them.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keep": {
+          "description": "true stops warnings while each file stays unchanged; false warns again.",
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "paths",
+        "keep"
+      ]
+    },
+    "CreateSnapshot": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ids",
+        "name"
+      ]
+    },
+    "SnapshotPaths": {
+      "type": "object",
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "paths"
+      ]
+    },
+    "RenameSnapshot": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "name"
+      ]
+    },
+    "ImportSnapshot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "file",
+        "name"
+      ]
+    },
+    "ExportSnapshot": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "destination"
+      ]
+    }
+  }
 }

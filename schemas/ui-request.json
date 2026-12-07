@@ -1,251 +1,271 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Envelope",
+  "type": "object",
+  "properties": {
+    "request": {
+      "$ref": "#/$defs/Request"
+    },
+    "apply": {
+      "type": "boolean",
+      "default": false
+    },
+    "allow_system": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "request"
+  ],
   "$defs": {
     "Request": {
       "oneOf": [
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "inspect",
-              "type": "string"
+              "type": "string",
+              "const": "inspect"
             }
           },
           "required": [
             "command"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "tree",
-              "type": "string"
+              "type": "string",
+              "const": "tree"
             }
           },
           "required": [
             "command"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "present",
-              "type": "string"
+              "type": "string",
+              "const": "present"
             }
           },
           "required": [
             "command"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "activation-token",
-              "type": "string"
+              "type": "string",
+              "const": "activation-token"
             }
           },
           "required": [
             "command"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "activate",
-              "type": "string"
+              "type": "string",
+              "const": "activate"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
                 "target": {
                   "type": "string"
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "target"
-              ],
-              "type": "object"
+              ]
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "open",
-              "type": "string"
+              "type": "string",
+              "const": "open"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
                 "files": {
+                  "type": "array",
                   "items": {
                     "type": "string"
-                  },
-                  "type": "array"
+                  }
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "files"
-              ],
-              "type": "object"
+              ]
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
           "description": "Deliver `text/uri-list` entries to the same handler as a compositor drop.",
+          "type": "object",
           "properties": {
             "command": {
-              "const": "drop",
-              "type": "string"
+              "type": "string",
+              "const": "drop"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
                 "uris": {
+                  "type": "array",
                   "items": {
                     "type": "string"
-                  },
-                  "type": "array"
+                  }
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "uris"
-              ],
-              "type": "object"
+              ]
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "theme",
-              "type": "string"
+              "type": "string",
+              "const": "theme"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
                 "theme": {
                   "type": "string"
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "theme"
-              ],
-              "type": "object"
+              ]
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "window",
-              "type": "string"
+              "type": "string",
+              "const": "window"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
-                "height": {
-                  "format": "uint32",
-                  "minimum": 0,
+                "width": {
                   "type": [
                     "integer",
                     "null"
-                  ]
+                  ],
+                  "format": "uint32",
+                  "minimum": 0
+                },
+                "height": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "uint32",
+                  "minimum": 0
                 },
                 "mode": {
                   "type": [
                     "string",
                     "null"
                   ]
-                },
-                "width": {
-                  "format": "uint32",
-                  "minimum": 0,
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
                 }
               },
-              "type": "object"
+              "additionalProperties": false
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "capture",
-              "type": "string"
+              "type": "string",
+              "const": "capture"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
-                "overwrite": {
-                  "default": false,
-                  "type": "boolean"
-                },
                 "path": {
                   "type": "string"
+                },
+                "overwrite": {
+                  "type": "boolean",
+                  "default": false
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "path"
-              ],
-              "type": "object"
+              ]
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "fill",
-              "type": "string"
+              "type": "string",
+              "const": "fill"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
                 "target": {
                   "type": "string"
@@ -254,79 +274,59 @@
                   "type": "string"
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "target",
                 "text"
-              ],
-              "type": "object"
+              ]
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "resolve",
-              "type": "string"
+              "type": "string",
+              "const": "resolve"
             },
             "params": {
-              "additionalProperties": false,
+              "type": "object",
               "properties": {
                 "target": {
                   "type": "string"
                 }
               },
+              "additionalProperties": false,
               "required": [
                 "target"
-              ],
-              "type": "object"
+              ]
             }
           },
           "required": [
             "command",
             "params"
           ],
-          "type": "object"
+          "additionalProperties": false
         },
         {
-          "additionalProperties": false,
+          "type": "object",
           "properties": {
             "command": {
-              "const": "close",
-              "type": "string"
+              "type": "string",
+              "const": "close"
             }
           },
           "required": [
             "command"
           ],
-          "type": "object"
+          "additionalProperties": false
         }
       ]
     }
-  },
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "additionalProperties": false,
-  "properties": {
-    "allow_system": {
-      "default": false,
-      "type": "boolean"
-    },
-    "apply": {
-      "default": false,
-      "type": "boolean"
-    },
-    "request": {
-      "$ref": "#/$defs/Request"
-    }
-  },
-  "required": [
-    "request"
-  ],
-  "title": "Envelope",
-  "type": "object"
+  }
 }

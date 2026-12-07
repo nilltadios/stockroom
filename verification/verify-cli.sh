@@ -9,7 +9,8 @@ test -f "$fixture/.warehouse-test-root"
 export HOME="$fixture/home" XDG_DATA_HOME="$fixture/data" XDG_CONFIG_HOME="$fixture/config" XDG_CACHE_HOME="$fixture/cache"
 unset DISPLAY WAYLAND_DISPLAY
 "$cli" commands --json > "$fixture/cli-catalog.json"
-jq -e '.schema == "stockroom-commands/1" and (.commands | length == 27)' "$fixture/cli-catalog.json" > /dev/null
+expected_commands="$(jq '.commands | length' "$project/schemas/commands.json")"
+jq -e --argjson n "$expected_commands" '.schema == "stockroom-commands/1" and ($n >= 30) and (.commands | length == $n)' "$fixture/cli-catalog.json" > /dev/null
 "$cli" describe package.uninstall > "$fixture/cli-describe.json"
 "$cli" schema > "$fixture/cli-schema.json"
 "$cli" run --script "$project/examples/audit.json" > "$fixture/cli-audit.json"

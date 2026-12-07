@@ -1,17 +1,14 @@
 {
+  "schema": "stockroom-commands/1",
   "commands": [
     {
       "command": "package.update-check",
       "description": "Compare installed and remote commits using the package's actual origin.",
-      "dry_run_by_default": false,
-      "example": {
-        "installation": "user",
-        "reference": "org.example.App/x86_64/stable"
-      },
       "mutates": false,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Target",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
@@ -21,61 +18,60 @@
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "reference"
-        ],
-        "title": "Target",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "reference": "org.example.App/x86_64/stable"
+      },
+      "dry_run_by_default": false
     },
     {
       "command": "package.update",
       "description": "Update exact installed packages from their origins, preserving app data and honoring masks.",
-      "dry_run_by_default": true,
-      "example": {
-        "installation": "user",
-        "references": [
-          "app/org.example.App/x86_64/stable"
-        ]
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "PackageRefs",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
             "type": "string"
           },
           "references": {
+            "type": "array",
             "items": {
               "type": "string"
-            },
-            "type": "array"
+            }
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "references"
-        ],
-        "title": "PackageRefs",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "references": [
+          "app/org.example.App/x86_64/stable"
+        ]
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "package.reinstall",
       "description": "Reinstall an exact package from a chosen remote in the same installation, preserving app data.",
-      "dry_run_by_default": true,
-      "example": {
-        "installation": "user",
-        "reference": "app/org.example.App/x86_64/stable",
-        "remote": "custom-repo"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Reinstall",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
@@ -88,82 +84,83 @@
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "reference",
           "remote"
-        ],
-        "title": "Reinstall",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "reference": "app/org.example.App/x86_64/stable",
+        "remote": "custom-repo"
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "inventory.list",
       "description": "Read packages, remotes, app data, snapshots and warnings.",
-      "dry_run_by_default": false,
-      "example": {},
       "mutates": false,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
         "title": "Empty",
-        "type": "object"
-      }
+        "type": "object",
+        "additionalProperties": false
+      },
+      "example": {},
+      "dry_run_by_default": false
     },
     {
       "command": "package.list",
       "description": "Filter installed packages by kind, installation and search text.",
-      "dry_run_by_default": false,
-      "example": {
-        "kind": "applications"
-      },
       "mutates": false,
       "params_schema": {
-        "$defs": {
-          "Kind": {
-            "enum": [
-              "all",
-              "applications",
-              "runtimes"
-            ],
-            "type": "string"
-          }
-        },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "List",
+        "type": "object",
         "properties": {
+          "search": {
+            "type": "string",
+            "default": ""
+          },
           "installation": {
-            "default": null,
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "default": null
           },
           "kind": {
             "$ref": "#/$defs/Kind",
             "default": "all"
-          },
-          "search": {
-            "default": "",
-            "type": "string"
           }
         },
-        "title": "List",
-        "type": "object"
-      }
+        "additionalProperties": false,
+        "$defs": {
+          "Kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "applications",
+              "runtimes"
+            ]
+          }
+        }
+      },
+      "example": {
+        "kind": "applications"
+      },
+      "dry_run_by_default": false
     },
     {
       "command": "package.info",
       "description": "Read all Flatpak details of one exact installed package.",
-      "dry_run_by_default": false,
-      "example": {
-        "installation": "user",
-        "reference": "org.example.App/x86_64/stable"
-      },
       "mutates": false,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Target",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
@@ -173,26 +170,26 @@
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "reference"
-        ],
-        "title": "Target",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "reference": "org.example.App/x86_64/stable"
+      },
+      "dry_run_by_default": false
     },
     {
       "command": "package.history",
       "description": "Read the origin's available version commits (may use the network).",
-      "dry_run_by_default": false,
-      "example": {
-        "installation": "user",
-        "reference": "org.example.App/x86_64/stable"
-      },
       "mutates": false,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Target",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
@@ -202,18 +199,48 @@
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "reference"
-        ],
-        "title": "Target",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "reference": "org.example.App/x86_64/stable"
+      },
+      "dry_run_by_default": false
     },
     {
       "command": "package.uninstall",
       "description": "Uninstall exact packages; optionally move shared app data to Trash.",
-      "dry_run_by_default": true,
+      "mutates": true,
+      "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Uninstall",
+        "type": "object",
+        "properties": {
+          "installation": {
+            "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+            "type": "string"
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trash_data": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "installation",
+          "references"
+        ]
+      },
       "example": {
         "installation": "user",
         "references": [
@@ -221,341 +248,311 @@
         ],
         "trash_data": false
       },
-      "mutates": true,
-      "params_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "installation": {
-            "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-            "type": "string"
-          },
-          "references": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "trash_data": {
-            "default": false,
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "installation",
-          "references"
-        ],
-        "title": "Uninstall",
-        "type": "object"
-      }
+      "dry_run_by_default": true
     },
     {
       "command": "package.mask",
       "description": "Set an update mask. enabled=true blocks updates. Removal can affect wildcard matches.",
-      "dry_run_by_default": true,
-      "example": {
-        "enabled": true,
-        "installation": "user",
-        "reference": "org.example.App/x86_64/stable"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Toggle",
+        "type": "object",
         "properties": {
-          "enabled": {
-            "type": "boolean"
-          },
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
             "type": "string"
           },
           "reference": {
             "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "reference",
           "enabled"
-        ],
-        "title": "Toggle",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "reference": "org.example.App/x86_64/stable",
+        "enabled": true
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "package.pin",
       "description": "Pin or unpin an installed runtime. Applications cannot be pinned.",
-      "dry_run_by_default": true,
-      "example": {
-        "enabled": true,
-        "installation": "user",
-        "reference": "runtime/org.example.Platform/x86_64/stable"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Toggle",
+        "type": "object",
         "properties": {
-          "enabled": {
-            "type": "boolean"
-          },
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
             "type": "string"
           },
           "reference": {
             "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "reference",
           "enabled"
-        ],
-        "title": "Toggle",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "reference": "runtime/org.example.Platform/x86_64/stable",
+        "enabled": true
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "package.version",
       "description": "Switch to a remote commit; restore the old masks if the update fails.",
-      "dry_run_by_default": true,
-      "example": {
-        "block_updates": true,
-        "commit": "<64 hex characters>",
-        "installation": "user",
-        "reference": "org.example.App/x86_64/stable"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Version",
+        "type": "object",
         "properties": {
-          "block_updates": {
-            "default": false,
-            "type": "boolean"
-          },
-          "commit": {
-            "type": "string"
-          },
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
             "type": "string"
           },
           "reference": {
             "type": "string"
+          },
+          "commit": {
+            "type": "string"
+          },
+          "block_updates": {
+            "type": "boolean",
+            "default": false
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "reference",
           "commit"
-        ],
-        "title": "Version",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "reference": "org.example.App/x86_64/stable",
+        "commit": "<64 hex characters>",
+        "block_updates": true
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "package.install",
       "description": "Install exact references from an enabled remote.",
-      "dry_run_by_default": true,
-      "example": {
-        "installation": "user",
-        "refs": [
-          "org.example.App"
-        ],
-        "remote": "flathub"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "Install",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
             "type": "string"
           },
-          "refs": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "remote": {
             "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "remote",
           "refs"
-        ],
-        "title": "Install",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "remote": "flathub",
+        "refs": [
+          "org.example.App"
+        ]
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "package.install-files",
       "description": "Install .flatpak bundles and .flatpakref files in order.",
-      "dry_run_by_default": true,
-      "example": {
-        "files": [
-          "/path/app.flatpak"
-        ],
-        "installation": "user"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "InstallFiles",
+        "type": "object",
         "properties": {
-          "files": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
             "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "files"
-        ],
-        "title": "InstallFiles",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "files": [
+          "/path/app.flatpak"
+        ]
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "remote.list",
       "description": "Read all remotes, including disabled remotes and their installation.",
-      "dry_run_by_default": false,
-      "example": {},
       "mutates": false,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
         "title": "Empty",
-        "type": "object"
-      }
+        "type": "object",
+        "additionalProperties": false
+      },
+      "example": {},
+      "dry_run_by_default": false
     },
     {
       "command": "remote.packages",
       "description": "Search applications in one enabled remote (may use the network).",
-      "dry_run_by_default": false,
+      "mutates": false,
+      "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "RemoteSearch",
+        "type": "object",
+        "properties": {
+          "installation": {
+            "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "search": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "installation",
+          "name"
+        ]
+      },
       "example": {
         "installation": "user",
         "name": "flathub",
         "search": "editor"
       },
-      "mutates": false,
-      "params_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "installation": {
-            "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "search": {
-            "default": "",
-            "type": "string"
-          }
-        },
-        "required": [
-          "installation",
-          "name"
-        ],
-        "title": "RemoteSearch",
-        "type": "object"
-      }
+      "dry_run_by_default": false
     },
     {
       "command": "remote.add",
       "description": "Add a URL or a local .flatpakrepo file.",
-      "dry_run_by_default": true,
-      "example": {
-        "installation": "user",
-        "location": "https://dl.flathub.org/repo/flathub.flatpakrepo",
-        "name": "flathub"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "RemoteAdd",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
+            "type": "string"
+          },
+          "name": {
             "type": "string"
           },
           "location": {
             "type": "string"
-          },
-          "name": {
-            "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "name",
           "location"
-        ],
-        "title": "RemoteAdd",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "name": "flathub",
+        "location": "https://dl.flathub.org/repo/flathub.flatpakrepo"
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "remote.enable",
       "description": "Enable or disable a remote. Disabling stops updates from it.",
-      "dry_run_by_default": true,
-      "example": {
-        "enabled": true,
-        "installation": "user",
-        "name": "flathub"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "RemoteToggle",
+        "type": "object",
         "properties": {
-          "enabled": {
-            "type": "boolean"
-          },
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
             "type": "string"
           },
           "name": {
             "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "name",
           "enabled"
-        ],
-        "title": "RemoteToggle",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "name": "flathub",
+        "enabled": true
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "remote.remove",
       "description": "Remove a remote. Flatpak refuses while installed packages need it.",
-      "dry_run_by_default": true,
-      "example": {
-        "installation": "user",
-        "name": "example"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "RemoteTarget",
+        "type": "object",
         "properties": {
           "installation": {
             "description": "Installation that holds the target: \"user\", \"system\" or a configured installation name. Use the `installation` value returned by package.list or remote.list.",
@@ -565,388 +562,391 @@
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "installation",
           "name"
-        ],
-        "title": "RemoteTarget",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "installation": "user",
+        "name": "example"
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "data.list",
       "description": "List app data folders in ~/.var/app with sizes. state: leftover finds data from uninstalled apps (nothing is changed). The result's summary gives folders matched, total bytes and folders scanned.",
-      "dry_run_by_default": false,
-      "example": {
-        "state": "leftover"
-      },
       "mutates": false,
       "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "DataList",
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/DataState",
+            "default": "all"
+          },
+          "search": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
         "$defs": {
           "DataState": {
+            "type": "string",
             "enum": [
               "all",
               "active",
               "leftover"
-            ],
-            "type": "string"
+            ]
           }
-        },
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "search": {
-            "default": "",
-            "type": "string"
-          },
-          "state": {
-            "$ref": "#/$defs/DataState",
-            "default": "all"
-          }
-        },
-        "title": "DataList",
-        "type": "object"
-      }
+        }
+      },
+      "example": {
+        "state": "leftover"
+      },
+      "dry_run_by_default": false
     },
     {
       "command": "data.trash",
       "description": "Move shared app data to the desktop Trash. Close these apps first.",
-      "dry_run_by_default": true,
+      "mutates": true,
+      "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Ids",
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ids"
+        ]
+      },
       "example": {
         "ids": [
           "org.example.App"
         ]
       },
-      "mutates": true,
-      "params_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "ids": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "ids"
-        ],
-        "title": "Ids",
-        "type": "object"
-      }
+      "dry_run_by_default": true
     },
     {
       "command": "override.list",
       "description": "List launchers (~/.local/share/applications/APP_ID.desktop) and icons (~/.local/share/icons/*/*/apps/APP_ID.*) that take priority over a Flatpak's own, for installed apps and apps with leftover data. state: broken finds launchers that fail, for example one pinned to a branch that is not installed. Nothing is changed.",
-      "dry_run_by_default": false,
-      "example": {
-        "state": "broken"
-      },
       "mutates": false,
       "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "OverrideList",
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/$defs/OverrideState",
+            "default": "all"
+          },
+          "ids": {
+            "description": "Only these application IDs. Empty lists every app.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "include_kept": {
+            "description": "Also list files the user chose to keep.",
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
         "$defs": {
           "OverrideState": {
             "oneOf": [
               {
+                "type": "string",
                 "enum": [
                   "all"
-                ],
-                "type": "string"
+                ]
               },
               {
-                "const": "broken",
                 "description": "Launchers that fail or start something other than the app's Flatpak.",
-                "type": "string"
+                "type": "string",
+                "const": "broken"
               },
               {
-                "const": "shadowing",
                 "description": "Working launchers and icons that replace the app's own.",
-                "type": "string"
+                "type": "string",
+                "const": "shadowing"
               }
             ]
           }
-        },
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "ids": {
-            "default": [],
-            "description": "Only these application IDs. Empty lists every app.",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "include_kept": {
-            "default": true,
-            "description": "Also list files the user chose to keep.",
-            "type": "boolean"
-          },
-          "state": {
-            "$ref": "#/$defs/OverrideState",
-            "default": "all"
-          }
-        },
-        "title": "OverrideList",
-        "type": "object"
-      }
+        }
+      },
+      "example": {
+        "state": "broken"
+      },
+      "dry_run_by_default": false
     },
     {
       "command": "override.trash",
       "description": "Move launchers or icons found by override.list to the desktop Trash so the app's own are used, then refresh existing menu and icon caches. Open windows keep their old icon until reopened.",
-      "dry_run_by_default": true,
+      "mutates": true,
+      "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "OverridePaths",
+        "type": "object",
+        "properties": {
+          "paths": {
+            "description": "Paths exactly as override.list returns them.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "paths"
+        ]
+      },
       "example": {
         "paths": [
           "/home/user/.local/share/applications/org.example.App.desktop"
         ]
       },
-      "mutates": true,
-      "params_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "paths": {
-            "description": "Paths exactly as override.list returns them.",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "paths"
-        ],
-        "title": "OverridePaths",
-        "type": "object"
-      }
+      "dry_run_by_default": true
     },
     {
       "command": "override.keep",
       "description": "Keep launchers or icons found by override.list on purpose. The app stops prompting about each file until it changes. keep: false prompts again.",
-      "dry_run_by_default": true,
-      "example": {
-        "keep": true,
-        "paths": [
-          "/home/user/.local/share/icons/hicolor/scalable/apps/org.example.App.svg"
-        ]
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "OverrideKeep",
+        "type": "object",
         "properties": {
+          "paths": {
+            "description": "Paths exactly as override.list returns them.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "keep": {
             "description": "true stops warnings while each file stays unchanged; false warns again.",
             "type": "boolean"
-          },
-          "paths": {
-            "description": "Paths exactly as override.list returns them.",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
           }
         },
+        "additionalProperties": false,
         "required": [
           "paths",
           "keep"
+        ]
+      },
+      "example": {
+        "paths": [
+          "/home/user/.local/share/icons/hicolor/scalable/apps/org.example.App.svg"
         ],
-        "title": "OverrideKeep",
-        "type": "object"
-      }
+        "keep": true
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "snapshot.list",
       "description": "List this app's snapshots and the official Warehouse library (read-only).",
-      "dry_run_by_default": false,
-      "example": {},
       "mutates": false,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
         "title": "Empty",
-        "type": "object"
-      }
+        "type": "object",
+        "additionalProperties": false
+      },
+      "example": {},
+      "dry_run_by_default": false
     },
     {
       "command": "snapshot.create",
       "description": "Create Warehouse-compatible tar.zst backups. Close these apps first.",
-      "dry_run_by_default": true,
+      "mutates": true,
+      "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "CreateSnapshot",
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ids",
+          "name"
+        ]
+      },
       "example": {
         "ids": [
           "org.example.App"
         ],
         "name": "Before changes"
       },
-      "mutates": true,
-      "params_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "ids": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "ids",
-          "name"
-        ],
-        "title": "CreateSnapshot",
-        "type": "object"
-      }
+      "dry_run_by_default": true
     },
     {
       "command": "snapshot.restore",
       "description": "Restore one snapshot per app after validating archives; keep current data in recovery folders.",
-      "dry_run_by_default": true,
+      "mutates": true,
+      "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "SnapshotPaths",
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "paths"
+        ]
+      },
       "example": {
         "paths": [
           "/path/to/library/org.example.App/123_data-0.tar.zst"
         ]
       },
-      "mutates": true,
-      "params_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "paths": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "paths"
-        ],
-        "title": "SnapshotPaths",
-        "type": "object"
-      }
+      "dry_run_by_default": true
     },
     {
       "command": "snapshot.trash",
       "description": "Move selected snapshots from this app's library to Trash.",
-      "dry_run_by_default": true,
+      "mutates": true,
+      "params_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "SnapshotPaths",
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "paths"
+        ]
+      },
       "example": {
         "paths": [
           "/path/to/library/org.example.App/123_data-0.tar.zst"
         ]
       },
-      "mutates": true,
-      "params_schema": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
-        "properties": {
-          "paths": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "paths"
-        ],
-        "title": "SnapshotPaths",
-        "type": "object"
-      }
+      "dry_run_by_default": true
     },
     {
       "command": "snapshot.rename",
       "description": "Rename a snapshot in this app's library; back up its metadata.",
-      "dry_run_by_default": true,
-      "example": {
-        "name": "Before update",
-        "path": "/path/snapshot.tar.zst"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "RenameSnapshot",
+        "type": "object",
         "properties": {
-          "name": {
+          "path": {
             "type": "string"
           },
-          "path": {
+          "name": {
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "path",
           "name"
-        ],
-        "title": "RenameSnapshot",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "path": "/path/snapshot.tar.zst",
+        "name": "Before update"
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "snapshot.import",
       "description": "Validate and copy a .tar.zst snapshot into this app's library.",
-      "dry_run_by_default": true,
-      "example": {
-        "file": "/path/backup.tar.zst",
-        "id": "org.example.App",
-        "name": "Imported"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "ImportSnapshot",
+        "type": "object",
         "properties": {
-          "file": {
+          "id": {
             "type": "string"
           },
-          "id": {
+          "file": {
             "type": "string"
           },
           "name": {
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "id",
           "file",
           "name"
-        ],
-        "title": "ImportSnapshot",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "id": "org.example.App",
+        "file": "/path/backup.tar.zst",
+        "name": "Imported"
+      },
+      "dry_run_by_default": true
     },
     {
       "command": "snapshot.export",
       "description": "Export an archive and metadata. Back up existing destinations first.",
-      "dry_run_by_default": true,
-      "example": {
-        "destination": "/path/export.tar.zst",
-        "path": "/path/to/library/snapshot.tar.zst"
-      },
       "mutates": true,
       "params_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "additionalProperties": false,
+        "title": "ExportSnapshot",
+        "type": "object",
         "properties": {
-          "destination": {
+          "path": {
             "type": "string"
           },
-          "path": {
+          "destination": {
             "type": "string"
           }
         },
+        "additionalProperties": false,
         "required": [
           "path",
           "destination"
-        ],
-        "title": "ExportSnapshot",
-        "type": "object"
-      }
+        ]
+      },
+      "example": {
+        "path": "/path/to/library/snapshot.tar.zst",
+        "destination": "/path/export.tar.zst"
+      },
+      "dry_run_by_default": true
     }
-  ],
-  "schema": "stockroom-commands/1"
+  ]
 }

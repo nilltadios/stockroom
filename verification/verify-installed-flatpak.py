@@ -33,7 +33,8 @@ run("normal-icon-access", "flatpak", "run", "--command=sh", app, "-c",
     'set -eu; icons="$HOME/.local/share/flatpak/exports/share/icons/hicolor/128x128/apps"; test -r "$icons/ai.storyteller.artcraft-launcher.png"; test -r "$icons/ai.storyteller.deckcraft.png"; printf "PASS: real exported icons are readable\\n"')
 run("normal-host-trash-helper", "flatpak", "run", "--command=flatpak-spawn", app, "--host", "gio", "--version")
 catalog = json.loads(run("normal-catalog", "flatpak", "run", "--command=stockroom-cli", app, "commands", "--json"))
-assert len(catalog["commands"]) == 27
+expected_commands = len(json.loads((root / "schemas/commands.json").read_text())["commands"])
+assert expected_commands >= 30 and len(catalog["commands"]) == expected_commands
 commit = run("normal-installed-commit", "flatpak", "info", "--user", "--show-commit", app).strip()
 runtime = run("normal-runtime", "flatpak", "info", "--user", "--show-runtime", app).strip()
 assert runtime == "org.freedesktop.Platform/x86_64/26.08"

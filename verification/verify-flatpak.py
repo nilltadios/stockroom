@@ -107,7 +107,8 @@ try:
     assert "sockets=wayland;" in permissions and "fallback-x11;" in permissions and ";x11;" not in permissions and "sockets=x11;" not in permissions
     assert "org.freedesktop.Flatpak=talk" in permissions and "~/.var/app" in permissions
     catalog = cli("headless-discovery", "commands", "--json")
-    assert len(catalog["commands"]) == 27
+    expected_commands = len(json.loads((root / "schemas/commands.json").read_text())["commands"])
+    assert expected_commands >= 30 and len(catalog["commands"]) == expected_commands
     denied = json.loads(run("denied-host-permission", ["flatpak", "run", "--no-talk-name=org.freedesktop.Flatpak", "--nosocket=wayland", "--nosocket=fallback-x11", "--command=stockroom-cli", app, "inspect"], expected=1))
     assert denied["ok"] is False and app_data.is_dir()
     info = request("real-parsec-info", "package.info", {"installation": "user", "reference": "app/com.parsecgaming.parsec/x86_64/stable"})
