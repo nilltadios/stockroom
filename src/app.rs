@@ -2469,7 +2469,7 @@ impl App {
                 ])
                 .width(Length::Fill)
                 .align_items(Alignment::Center)
-                .justify_content(widget::JustifyContent::SpaceBetween)
+                .justify_content(widget::JustifyContent::SPACE_BETWEEN)
                 .spacing(8),
             )
             .push(
@@ -4439,13 +4439,7 @@ impl cosmic::Application for App {
                 self.ui_pointer_serial += 1;
             }
             Message::UiCloseNow => return iced::exit(),
-            Message::ToggleSidebar => {
-                if self.core.is_condensed() {
-                    self.core.nav_bar_toggle_condensed();
-                } else {
-                    self.core.nav_bar_toggle();
-                }
-            }
+            Message::ToggleSidebar => self.core.nav_bar_toggle(),
             Message::UiActivationToken(pending, token) => {
                 pending.respond(stockroom::ui_protocol::success(
                     serde_json::json!({"token":token}),
