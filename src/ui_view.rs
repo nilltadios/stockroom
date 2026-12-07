@@ -172,7 +172,7 @@ impl App {
                 Message::DismissOverrides,
             ));
         }
-        if self.core.window.show_context {
+        if self.settings_open {
             for (index, (name, label)) in [
                 ("system", "Theme: Match desktop"),
                 ("dark", "Theme: Dark"),
@@ -1148,7 +1148,7 @@ impl App {
             });
         let controls = self.ui_controls();
         json!({"instance":self.ui_instance, "process_id":std::process::id(), "flatpak_instance":flatpak_instance,
-            "page":self.page.name(), "page_id":self.page.slug(), "theme":self.preferences.theme, "rendered_theme_dark":cosmic::theme::active().theme_type.is_dark(), "settings_open":self.core.window.show_context,
+            "page":self.page.name(), "page_id":self.page.slug(), "theme":self.preferences.theme, "rendered_theme_dark":cosmic::theme::active().theme_type.is_dark(), "settings_open":self.settings_open,
             "modal":modal, "dialog":self.ui_dialog_state(), "loading":self.loading, "detail_loading":self.detail_loading, "busy":self.job.is_some(), "operation":self.job.as_ref().map(|job| {
                 let lines = job.progress.lock().map(|p| p.lines.clone()).unwrap_or_default();
                 let (status, percent) = super::progress_status(&lines, |id| self.package_name(id));

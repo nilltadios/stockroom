@@ -370,6 +370,7 @@ pub struct App {
     detail_loading: bool,
     history: Option<Result<Vec<backend::Commit>, String>>,
     dialog: Option<Dialog>,
+    settings_open: bool,
     show_commands: bool,
     notice: Option<String>,
     job: Option<Job>,
@@ -716,6 +717,10 @@ fn plain_error(error: &str, output: &[String]) -> String {
     error.to_string()
 }
 impl App {
+    fn set_settings_open(&mut self, open: bool) {
+        self.settings_open = open;
+        self.set_show_context(open);
+    }
     fn refresh(&mut self) -> Task<Message> {
         self.remote_menu = None;
         self.loading = true;
@@ -2388,7 +2393,7 @@ impl App {
             }
         }
         self.remote_menu = None;
-        self.set_show_context(false);
+        self.set_settings_open(false);
         let _ = self.switch(Page::Install);
         self.dialog = Some(Dialog::InstallFiles(selection));
     }
@@ -3396,6 +3401,7 @@ impl cosmic::Application for App {
             detail_loading: false,
             history: None,
             dialog: None,
+            settings_open: false,
             show_commands: false,
             notice: preferences_error,
             job: None,
@@ -3455,10 +3461,7 @@ impl cosmic::Application for App {
             Task::batch([title, load, restore.map(cosmic::Action::App)]),
         )
     }
-    fn nav_bar(&self) -> Option<Element<'_, cosmic::Action<Message>>> {
-        if !self.core.nav_bar_active() {
-            return None;
-        }
+    fn nav_bar(&self) -> Element<'_, cosmic::Action<Message>> {
         let sidebar = widget::nav_bar(&self.nav, |id| {
             cosmic::Action::Cosmic(cosmic::app::Action::NavBar(id))
         })
@@ -3467,16 +3470,13 @@ impl cosmic::Application for App {
         .into_container()
         .width(Length::Shrink)
         .height(Length::Fill);
-        Some(if self.core.is_condensed() {
+        if self.core.is_condensed() {
             sidebar.into()
         } else {
             sidebar.max_width(280).into()
-        })
-    }
-    fn context_drawer(&self) -> Option<cosmic::app::context_drawer::ContextDrawer<'_, Message>> {
-        if !self.core.window.show_context {
-            return None;
         }
+    }
+    fn context_drawer(&self) -> cosmic::widget::ContextDrawer<'_, Message> {
         // Radio rows keep each choice's selection and hover inside its own row.
         let selected = Some(self.preferences.theme.index());
         let appearance = widget::settings::section()
@@ -3488,10 +3488,7 @@ impl cosmic::Application for App {
             )
             .add(widget::settings::item::builder("Dark").radio(1, selected, Message::Theme))
             .add(widget::settings::item::builder("Light").radio(2, selected, Message::Theme));
-        Some(
-            cosmic::app::context_drawer::context_drawer(appearance, Message::CloseSettings)
-                .title("Settings"),
-        )
+        widget::context_drawer(appearance, Message::CloseSettings).title("Settings")
     }
     fn on_nav_select(&mut self, id: nav_bar::Id) -> Task<Message> {
         if self.job.is_some() {
@@ -3656,8 +3653,8 @@ impl cosmic::Application for App {
         if self.remote_menu.take().is_some() {
             return Task::none();
         }
-        if self.core.window.show_context {
-            self.set_show_context(false);
+        if self.settings_open {
+            self.set_settings_open(false);
             return Task::none();
         }
         if self.batch {
@@ -4669,7 +4666,7 @@ impl cosmic::Application for App {
                 {
                     match k.to_lowercase().as_str() {
                         "r" => return self.refresh(),
-                        "," => self.set_show_context(true),
+                        "," => self.set_settings_open(true),
                         "f" => {
                             return widget::text_input::focus(self.search_id.clone())
                                 .map(cosmic::Action::App);
@@ -5273,14 +5270,14 @@ impl cosmic::Application for App {
             }
             Message::About => {
                 self.remote_menu = None;
-                self.set_show_context(false);
+                self.set_settings_open(false);
                 self.dialog = Some(Dialog::About);
             }
             Message::Settings => {
                 self.remote_menu = None;
-                self.set_show_context(!self.core.window.show_context);
+                self.set_settings_open(!self.settings_open);
             }
-            Message::CloseSettings => self.set_show_context(false),
+            Message::CloseSettings => self.set_settings_open(false),
             Message::Theme(i) => {
                 if let Some(theme) = AppTheme::ALL.get(i).copied() {
                     if self.preferences.theme == theme {
@@ -5463,7 +5460,7 @@ impl App {
             preview.as_str(),
             "appearance" | "settings" | "settings-dark" | "settings-light"
         ) {
-            self.set_show_context(true);
+            self.set_settings_open(true);
             let theme = match preview.as_str() {
                 "settings-dark" => Some(AppTheme::Dark),
                 "settings-light" => Some(AppTheme::Light),
